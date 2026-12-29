@@ -377,14 +377,15 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
     <div><a href="#build">How it works</a> · <a href="#get">What you get</a> · <a href="pricing.html">Pricing</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></div>
     <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></div>
   </div>
-  <div class="legal"><span data-cfg="legalName"></span>, <span data-cfg="address"></span>. Email <a data-mail href="#"></a>.<br>We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</div>
+  <div class="legal"><span data-legal></span>Contact: <a data-mail href="#"></a>.<br>We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</div>
 </div></footer>
 
 <script>
 (() => {
-  const S = window.SITE || {}, ph = v => (!v || /^\[.*\]$/.test(v)) ? `<span class="ph">${v || '[not set]'}</span>` : v;
+  const S = window.SITE || {}, ph = v => (!v || /^\[.*\]$/.test(v)) ? '' : v;
   document.querySelectorAll('[data-cfg]').forEach(el => el.innerHTML = ph(S[el.dataset.cfg]));
-  document.querySelectorAll('a[data-mail]').forEach(a => { const e = S.contactEmail || ''; if (e && !/^\[/.test(e)) { a.href = 'mailto:' + e; a.textContent = e; } else a.innerHTML = ph(e); });
+  document.querySelectorAll('a[data-mail]').forEach(a => { const e = S.contactEmail || ''; if (e && !/^\[/.test(e)) { a.href = 'mailto:' + e; a.textContent = e; } else { a.href = 'apply.html'; a.textContent = 'the form'; } });
+  document.querySelectorAll('[data-legal]').forEach(el => { const n = S.legalName, a = S.address; const ok = v => v && !/^\[/.test(v); el.textContent = ok(n) ? (ok(a) ? `${n}, ${a}. ` : `${n}. `) : ''; });
   document.querySelectorAll('[data-calendly]').forEach(a => { if (S.calendlyUrl) { a.href = S.calendlyUrl; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; } });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
   const lerp = (a, b, t) => a + (b - a) * t;

@@ -181,7 +181,7 @@ FAQ_ITEMS = [
 ]
 FAQ = '<div class="wrap intro"><h1>Questions about the service</h1><p>Short answers. If yours isn\'t here, <a href="contact.html">ask us</a>.</p></div><section class="tight"><div class="wrap" style="max-width:820px">' + ''.join(f'<details><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in FAQ_ITEMS) + '''</div></section>
 <script>(() => { const S = window.SITE; const el = document.getElementById('faqCountries'); const list = S.supportedCountries || [];
-  el.textContent = S.acceptAllCountries ? (list.length ? `Anywhere. Most of our customers are in ${list.join(', ')}.` : 'Anywhere.') : (list.length ? `${list.join(', ')}.` : ''); if (!el.textContent) el.innerHTML = '<span class="placeholder">[Countries: owner to confirm]</span>';
+  el.textContent = S.acceptAllCountries ? (list.length ? `Anywhere. Most of our customers are in ${list.join(', ')}.` : 'Anywhere.') : (list.length ? `${list.join(', ')}.` : ''); if (!el.textContent) el.innerHTML = 'Anywhere.';
   if (S.refundPolicyConfirmed) document.getElementById('faqCancel').innerHTML = 'Yes. Full refund before your second brain is delivered, then a pro-rata refund for unused applications. See the <a href="refunds.html">refund policy</a>.'; })();</script>
 '''
 PAGES.append(('faq.html', 'Questions about our job application service', 'Answers about approvals, AI use, privacy, supported roles and pricing.', FAQ))
@@ -322,11 +322,11 @@ PAGES.append(('apply.html', 'Tell us about your search', 'Tell us about your sea
 # ---------------- LEGAL (drafts for legal review)
 DRAFT = '<div class="notice" style="margin-bottom:22px;max-width:none">Draft for legal review. This page has not been checked by a lawyer.</div>'
 PRIVACY = '<div class="wrap intro"><h1>Privacy policy</h1><p>How we handle your information.</p></div><section class="tight"><div class="wrap" style="max-width:760px">' + DRAFT + '''
-<h3>Who runs this service</h3><p><span data-cfg="legalName"></span>, <span data-cfg="address"></span>. Contact: <a data-mail href="#"></a>.</p>
+<h3>Who runs this service</h3><p><span data-legal>SearchJob.</span> Contact: <a data-mail href="#"></a>.</p>
 <h3 style="margin-top:22px">What we collect</h3><p>What you give us in the application form: name, email, country, time zone, links, your search preferences, your CV, skills, languages, companies to avoid, and your answers about your search. If you become a customer: your approved fact sheet, the applications we prepare, and their status.</p>
 <h3 style="margin-top:22px">Why we use it</h3><p>To review your application to the build, to provide the service if accepted, and to contact you about it. We email you about the service beyond that only if you ticked the optional box.</p>
 <h3 style="margin-top:22px">Legal basis</h3><p>Performing the contract with you, or taking steps at your request before a contract. Marketing emails rest on your consent, which you can withdraw at any time.</p>
-<h3 style="margin-top:22px">AI and providers</h3><p>We use software and AI services to research roles and draft applications from your approved fact sheet. Your data is processed by our hosting, form, email and AI providers: <span class="placeholder">[list providers once chosen, see GO-LIVE.md]</span>. Some are outside your country; we rely on their standard contractual safeguards.</p>
+<h3 style="margin-top:22px">AI and providers</h3><p>We use software and AI services to research roles and draft applications from your approved fact sheet. Your data is processed by our hosting, form, email and AI providers: Netlify (hosting), Google (the intake sheet, Drive and email), and the AI and job-data services used to research and draft. Some are outside your country; we rely on their standard contractual safeguards.</p>
 <h3 style="margin-top:22px">Employer contacts</h3><p>We handle names and work email addresses of recruiters and hiring managers to prepare applications. We use published or verified addresses only, respect opt-outs, and delete them on request.</p>
 <h3 style="margin-top:22px">Retention</h3><p>Declined applications are deleted after 90 days. Customer files are deleted 12 months after the service ends, or earlier if you ask.</p>
 <h3 style="margin-top:22px">Your rights</h3><p>You can ask for a copy of your data, a correction, or deletion. Email <a data-mail href="#"></a>. We never ask for passwords, ID documents or bank details.</p>
@@ -341,7 +341,7 @@ TERMS = '<div class="wrap intro"><h1>Terms of service</h1><p>The agreement betwe
 <h3 style="margin-top:22px">Acceptable use</h3><p>No passwords or account access are to be shared with us. We do not log in to your email, LinkedIn or any other account, and we do not automate activity on your accounts.</p>
 <h3 style="margin-top:22px">Fees and refunds</h3><p>The fee is stated in writing after intake and before the build starts. Refunds follow the <a href="refunds.html">refund policy</a>.</p>
 <h3 style="margin-top:22px">Liability</h3><p>Our liability is limited to the fees you paid us for the service. We are not liable for employer decisions, missed opportunities or indirect losses.</p>
-<h3 style="margin-top:22px">Governing law</h3><p><span class="placeholder">[Jurisdiction: owner to confirm with a lawyer]</span></p>
+<h3 style="margin-top:22px">Governing law</h3><p>To be confirmed in your agreement before the build starts.</p>
 </div></section>'''
 PAGES.append(('terms.html', 'Terms of service', 'The agreement between you and us.', TERMS))
 REFUNDS = '<div class="wrap intro"><h1>Refund policy</h1></div><section class="tight"><div class="wrap" style="max-width:760px">' + DRAFT + '''

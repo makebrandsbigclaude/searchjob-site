@@ -33,9 +33,9 @@ FOOT = '''
   <div class="cols">
     <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28"><span data-cfg="brand"></span><small class="tld">.io</small></a><p style="margin-top:12px;max-width:40ch">You build your second brain once. We find the roles, research the employer, write the application and send it for you.</p></div>
     <div><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="what-you-get.html">What you get</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li><li><a href="apply.html">Tell us about your search</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refund policy</a></li><li>Email: <a data-mail href="#"></a></li></ul></div>
+    <div><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refund policy</a></li><li>Contact: <a data-mail href="#"></a></li></ul></div>
   </div>
-  <div class="legal"><p style="max-width:none"><span data-cfg="legalName"></span>, <span data-cfg="address"></span>.</p><p style="max-width:none;margin-top:6px">We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</p></div>
+  <div class="legal"><p style="max-width:none" data-legal></p><p style="max-width:none;margin-top:6px">We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</p></div>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>
