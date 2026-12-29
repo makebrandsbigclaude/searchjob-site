@@ -29,6 +29,6 @@ window.SITE = {
   founderName: "Basil Zaidi",            // confirm spelling
 
   // Where the application form posts. See GO-LIVE.md. Empty = demo mode (no submission).
-  formEndpoint: "",                      // paste the Apps Script web-app URL here (see src/GO-LIVE.md). Empty = demo mode
+  formEndpoint: "https://script.google.com/macros/s/AKfycbz__BxJSvFvr-0gJRWwQyLEJIWROatfMo1Lf67v1RI1r1ZvENTkTM_UKf8ycH1XmXWEEg/exec", // Apps Script web app attached to the SearchJob leads sheet
   calendlyUrl: "",                       // e.g. https://calendly.com/yourname/15min. Empty = no "Book a call" buttons
 };
