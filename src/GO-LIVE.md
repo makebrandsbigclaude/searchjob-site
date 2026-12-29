@@ -25,51 +25,40 @@ Open `index.html` in a browser. Any dashed amber box left on the page is a place
 
 ## 3. Host it on Netlify (free)
 
-Netlify's free plan hosts a static site like this one at no cost, with HTTPS included. It also runs the form.
+1. https://app.netlify.com/signup, "Sign up with GitHub".
+2. "Add new site", "Import an existing project", GitHub, pick `searchjob-site`. The repo's `netlify.toml` already points at the `site` folder. Click Deploy.
+3. In about a minute you get a `*.netlify.app` link. Open it.
+4. Domain: Site configuration, Domain management, "Add a domain", `searchjob.io`. Netlify shows four nameservers; set them at your registrar. HTTPS is automatic.
 
-1. Create an account at netlify.com (sign up with email, not with a password you use elsewhere).
-2. Click "Add new site" then "Deploy manually" and drag the whole site folder (the one containing `index.html`) onto the page. The site is live on a netlify.app address within a minute.
-3. Go to Site configuration, then Domain management, then "Add a domain". Type your domain. Netlify shows two DNS records to add at your registrar. Add them, wait up to an hour, and Netlify issues the HTTPS certificate itself.
-4. Go to Forms in the left menu and turn on form detection. The application form is already marked for Netlify (`data-netlify="true"`), so it appears there after the next deploy.
-5. In `config.js`, set `formEndpoint: "netlify"` and drag the folder onto Netlify again to redeploy.
+## 4. The intake form: Google Sheet + email (free, 10 minutes)
 
-Netlify Forms, free plan: 100 submissions a month, file uploads up to 10 MB each, submissions and CVs stored privately in your Netlify dashboard. CV files are never on a public link. Past 100 a month it is $19 a month for 1,000.
+The form posts to a Google Apps Script attached to the "SearchJob leads" sheet in your Drive. Every submission becomes a row, the CV goes to a Drive folder called "SearchJob CVs" with its link in the row, you get an email, and the applicant gets a confirmation.
 
-## 4. Get the owner alert (free)
+1. Open the sheet "SearchJob leads" in Google Drive (already created, headers in place, Status column has a dropdown).
+2. Extensions, Apps Script. Delete the sample code, paste the whole of `src/apps-script.gs`, save.
+3. Deploy, New deployment, type "Web app". Execute as: Me. Who has access: Anyone. Deploy. Authorise when asked (it needs Sheets, Drive and Mail for your account).
+4. Copy the Web app URL (ends in `/exec`). Send it to Claude, or paste it into `site/config.js` as `formEndpoint`, commit and push. Netlify redeploys.
+5. Submit a test from the live site. Check the row, the CV link, and both emails.
 
-1. In Netlify, go to Forms, then "Form notifications", then "Add notification", then "Email notification".
-2. Enter your contact email. Every application now lands in your inbox with the CV attached as a private link that only you, signed in to Netlify, can open.
+Later automation hangs off the Status column: an Apps Script `onEdit` trigger can send the pricing email when you set a row to "priced", or the welcome pack when you set "accepted". Ask Claude when you want it.
 
-## 5. Send the applicant their confirmation email (free)
-
-Netlify emails you, not the applicant. The simplest way to send the "We've received your application" email:
-
-1. Create a free Zapier account (free plan: 100 tasks a month, which is 100 applications).
-2. New Zap. Trigger: Netlify, "New form submission", pick `pilot-application`.
-3. Action: Gmail (or Outlook), "Send email". To: the `email` field from the trigger. Subject and body from section 10 of the brief:
-   Subject: We've received your application
-   Body: Hi [first name], thanks for applying to the pilot. We'll review your details and let you know whether we can help. You haven't been charged. Please don't send passwords or ID documents by email.
-4. Turn the Zap on and submit a test application to check both emails arrive.
-
-The "Accepted" and "Declined" emails in the brief are sent by you by hand, one applicant at a time. Keep the two drafts in your email client as templates.
-
-## 6. Business email on the domain (about $7 a month)
+## 5. Business email on the domain (about $7 a month)
 
 If you do not have an address on the domain yet, Google Workspace Business Starter is about $7 per user per month. Set it up before the site goes live so the contact email in `config.js` works. A free alternative is Cloudflare Email Routing, which forwards `hello@yourdomain` to a mailbox you already have at no cost, but you then reply from the other address.
 
-## 7. Analytics without tracking people (optional, $9 a month)
+## 6. Analytics without tracking people (optional, $9 a month)
 
 The brief asks for apply-button clicks, form starts, completions and drop-off by step, without sending form answers anywhere. Plausible (about $9 a month for 10,000 page views) or Fathom (about $15) do this without cookies, so no cookie banner is needed. Add their one-line script to `build.py` in HEAD and redeploy. Skip this for the first few weeks if you prefer; Netlify's own form count tells you completions.
 
-## 8. The applicant list (free)
+## 7. The applicant list
 
-Netlify's Forms page is the applicant list for Phase 1. For the statuses in the brief (new, reviewing, question sent, accepted, declined, waitlist, active, completed, deleted), add a Google Sheet with one row per applicant and a status column; Zapier can add the row in the same Zap as step 5 (Google Sheets, "Create spreadsheet row").
+The "SearchJob leads" sheet is the applicant list. Status dropdown: new, reviewing, question sent, priced, accepted, declined, waitlist, active, completed.
 
-## 9. A claim you chose to keep
+## 8. A claim you chose to keep
 
 The homepage and the classic homepage say "Expect multiple offers from multiple companies once it is running." The brief's claims rules (section 11) list outcome promises as not allowed, and the FTC case it cites was about an upfront fee combined with a job promise. The FAQ and terms still say no interviews or offers are guaranteed. Have the sentence looked at with the legal pages, and remove it from `pages.py` and `index.html` if the lawyer says so.
 
-## 10. Before you announce it
+## 9. Before you announce it
 
 Work through section 16 of the brief. The ones that need you, not the website:
 
@@ -88,8 +77,7 @@ Every page is built from `pages.py` by `python3 build.py` (needs Python 3, alrea
 |---|---|---|
 | Domain | n/a | about $10 to $15 a year |
 | Netlify hosting | the whole site | free |
-| Netlify Forms | 100 applications a month, 10 MB uploads | $19 a month for 1,000 |
-| Zapier | 100 confirmation emails a month | from about $20 a month |
+| Google Sheet + Apps Script | unlimited rows, 100 emails a day on a Gmail account, 1,500 on Workspace | free |
 | Business email | Cloudflare forwarding, free | Google Workspace about $7 a month |
 | Analytics | none needed to launch | Plausible about $9 a month |
 

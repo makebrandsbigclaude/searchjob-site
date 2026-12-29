@@ -69,16 +69,13 @@ PAGES.append(('index.html', 'Stop applying, start choosing between offers', 'App
 
 # ---------------- HOW IT WORKS
 HOW = '''
-<div class="wrap intro"><h1>What we build for you</h1><p>Seven steps from your CV to an agent that applies every night. You approve your second brain once; after that you only touch the replies.</p></div>
+<div class="wrap intro"><h1>What we build for you</h1><p>Four parts. You approve your second brain once; after that you only touch the replies.</p></div>
 <section class="tight"><div class="wrap">
-  <ol class="list" style="gap:26px;max-width:72ch">
-    <li><b>1. Tell us what you want</b>You share your CV, target roles, salary range, locations and companies to avoid.<br><small style="color:var(--muted)">You'll need your CV, target roles, preferred locations, salary range and a list of companies to avoid.</small></li>
-    <li><b>2. We build your second brain</b>We turn your experience into a checked set of facts and you approve it once. Nothing outside it ever goes into an application.<br><small style="color:var(--muted)">It covers your work history, skills, tools, results, qualifications, notice period and work rights. Check it carefully, because every application is written from it.</small></li>
-    <li><b>3. We find roles near you and remote anywhere, every night</b>On-site and hybrid roles within your radius, plus remote roles in any country that will consider you, from job boards, remote boards and company career pages.<br><small style="color:var(--muted)">We look at new posts and older listings that are still open.</small></li>
-    <li><b>4. We research each employer</b>We check who is really hiring, whether it is direct or through a recruiter, and whether there is a suitable published or verified contact.<br><small style="color:var(--muted)">We don't guess email addresses. If we can't find a suitable contact, we apply through the employer's own application form.</small></li>
-    <li><b>5. We rewrite your CV and write the application</b>A fresh CV for this job with the posting's ATS keywords, plus a tailored email and cover letter, from your second brain only.<br><small style="color:var(--muted)">Emails are short. Cover letters stay under a page.</small></li>
-    <li><b>6. We send it for you</b>By email to a published or verified contact, or through the employer's own form, within daily limits and at the recipient's morning. One application per company.<br><small style="color:var(--muted)">You can see every application in your tracker, block any company, and pause at any time.</small></li>
-    <li><b>7. A reply comes in. Now you touch it.</b>Follow-ups stop and you get an interview pack: the exact CV and letter that went out, the posting, and a summary of the company. The conversation is yours.<br><small style="color:var(--muted)">If someone replies, follow-ups stop and the conversation is yours.</small></li>
+  <ol class="list" style="gap:22px;max-width:72ch">
+    <li><b>1. Your second brain</b>From your CV and a short intake, a checked set of facts: roles, results, tools, qualifications, notice period, work rights. You approve it once. Nothing outside it ever goes into an application.</li>
+    <li><b>2. Your agent</b>Configured to your target roles, your radius for on-site and hybrid, remote anywhere, blocked companies, daily limits, and the inbox it sends from.</li>
+    <li><b>3. Every night</b>It finds new roles, checks who is really hiring and finds a published or verified contact. It rewrites your CV with that posting's ATS keywords, writes the email and cover letter, applies in your name and follows up twice.</li>
+    <li><b>4. When someone replies</b>You get an interview pack: what was sent, the posting, and a summary of the company. That is the only part you touch.</li>
   </ol>
 </div></section>
 <section class="quiet"><div class="wrap two">
@@ -306,7 +303,16 @@ APPLY = '''
     if (!ok) steps[i].querySelector('.invalid input,.invalid select,.invalid textarea')?.focus(); return ok; };
   document.getElementById('next').onclick = () => { if (valid()) { i++; show(); } };
   document.getElementById('back').onclick = () => { i--; show(); };
-  f.addEventListener('submit', e => { if (!valid()) { e.preventDefault(); return; } if (!S.formEndpoint) { e.preventDefault(); location.href = 'thank-you.html#demo'; } });
+  f.addEventListener('submit', async e => { if (!valid()) { e.preventDefault(); return; }
+    if (!S.formEndpoint) { e.preventDefault(); location.href = 'thank-you.html#demo'; return; }
+    if (!/^https?:/.test(S.formEndpoint)) return; // Netlify or another native handler
+    e.preventDefault(); const btn = document.getElementById('submit'); btn.disabled = true; btn.textContent = 'Sending…';
+    const fd = new FormData(f), data = {}; fd.forEach((v, k) => { if (!(v instanceof File)) data[k] = v; });
+    const cv = f.querySelector('#cv').files[0];
+    if (cv) { data.cv_name = cv.name; data.cv_type = cv.type || 'application/octet-stream'; data.cv_base64 = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result.split(',')[1]); rd.readAsDataURL(cv); }); }
+    try { await fetch(S.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }); location.href = 'thank-you.html'; }
+    catch (_) { btn.disabled = false; btn.textContent = 'Send'; alert('Could not send. Please check your connection and try again, or email us.'); }
+  });
   f.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('input', () => el.closest('.field')?.classList.remove('invalid')));
 })();
 </script>

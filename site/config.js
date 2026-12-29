@@ -29,6 +29,6 @@ window.SITE = {
   founderName: "Basil Zaidi",            // confirm spelling
 
   // Where the application form posts. See GO-LIVE.md. Empty = demo mode (no submission).
-  formEndpoint: "netlify",               // Netlify Forms handles the application form (see GO-LIVE.md)
+  formEndpoint: "",                      // paste the Apps Script web-app URL here (see src/GO-LIVE.md). Empty = demo mode
   calendlyUrl: "",                       // e.g. https://calendly.com/yourname/15min. Empty = no "Book a call" buttons
 };

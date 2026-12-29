@@ -41,7 +41,7 @@ header.solid{background:rgba(250,248,243,.86);backdrop-filter:blur(12px);box-sha
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:not(.btn):hover::after{transform:scaleX(1)}
 .links a.btn{color:#fff;padding:12px 22px}
-@media (max-width:860px){.links a:not(.btn){display:none}}
+@media (max-width:860px){.links a:not(.btn){display:none}.links a.btn{white-space:nowrap;padding:10px 14px;font-size:.84rem}.brand{font-size:1.15rem}.brand img{width:30px;height:30px}}
 /* hero */
 #hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;perspective:1200px}
 #sky{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
@@ -85,7 +85,7 @@ h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em
 .compare .q{color:var(--ink-2)}
 .k{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:10px;font-size:.8rem;font-weight:700;flex:0 0 auto}
 .k.y{background:var(--green);color:#fff}.k.n{background:#F1D9D3;color:#A33A2A}.k.m{background:var(--amber-soft);color:var(--amber-ink)}
-@media (max-width:760px){.compare{grid-template-columns:1fr;font-size:.95rem}.compare>div{border-right:0}.compare .h:not(:first-child){display:none}.compare>div:nth-child(4n+1):not(.h){background:#F7F5EF;font-weight:600;border-top:6px solid var(--cream)}}
+@media (max-width:760px){.compare{grid-template-columns:1fr;font-size:.93rem}.compare>div{border-right:0}.compare .h{display:none}.compare>div:nth-child(4n+1):not(.h){background:#F7F5EF;font-weight:600;border-top:6px solid var(--cream);font-family:Fraunces,Georgia,serif;font-size:1.1rem}.compare>div:not(.q):not(.h){display:block}.compare>div:not(.q):not(.h)::before{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}.compare>div:nth-child(4n+2)::before{content:"BOTS"}.compare>div:nth-child(4n+3)::before{content:"AGENCIES"}.compare>div:nth-child(4n+4)::before{content:"SEARCHJOB";color:var(--green)}.compare .k{margin-right:6px}}
 /* curved joins */
 .curve{position:relative}
 .curve::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:inherit;border-radius:60px 60px 0 0/60px 60px 0 0}
@@ -145,10 +145,10 @@ h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em
 #build{background:var(--green);color:#E7F0EC;position:relative;margin-top:60px}
 #build .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,110px);position:relative}
 #build h2{color:#fff;font-size:clamp(2.2rem,4.6vw,4.2rem);padding-top:clamp(50px,10vh,110px);max-width:12ch}
-.steps{list-style:none;padding:0 0 32vh 44px;position:relative;margin-top:30px}
+.steps{list-style:none;padding:0 0 18vh 44px;position:relative;margin-top:30px}
 .steps::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.14)}
 .steps .fill{position:absolute;left:10px;top:0;width:2px;height:0;background:var(--amber);box-shadow:0 0 18px var(--amber)}
-.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;position:relative;opacity:.22;transition:opacity .5s,transform .5s var(--ease);transform:translateX(0)}
+.step{min-height:54vh;display:flex;flex-direction:column;justify-content:center;position:relative;opacity:.22;transition:opacity .5s,transform .5s var(--ease);transform:translateX(0)}
 .step::before{content:"";position:absolute;left:-40px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid rgba(255,255,255,.3);transform:translateY(-50%);transition:background .3s,box-shadow .3s,border-color .3s}
 .step.on{opacity:1;transform:translateX(6px)}
 .step.on::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 8px rgba(217,142,50,.18),0 0 24px var(--amber)}
@@ -166,13 +166,13 @@ h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}.kv dt{color:var(--muted)}
 .layer h4{font-size:.74rem;letter-spacing:.08em;text-transform:none;color:var(--muted);font-weight:600;margin-bottom:6px}
 .mail p{margin-top:6px;color:var(--ink-2)}
-.cvline{color:var(--ink-2)}.cvline mark{background:var(--amber-soft);color:var(--ink);padding:0 4px;border-radius:4px}
+.cvline{color:var(--ink-2)}.layer mark{background:var(--amber-soft);color:var(--ink);padding:0 4px;border-radius:4px}
 .actions{display:flex;gap:8px}.actions span{padding:9px 16px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:.86rem}
 .actions span.ok{background:var(--green);color:#fff;border-color:var(--green)}
 .actions span.ok.flash{animation:flash .8s}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,142,50,.9)}100%{box-shadow:0 0 0 22px rgba(217,142,50,0)}}
 .ex{font-size:.76rem;color:var(--muted);padding:10px 20px;background:#FBFAF7}
-@media (max-width:900px){#build .wrap{grid-template-columns:1fr}.sticky{position:sticky;top:76px;height:auto;z-index:2;padding:8px 0}.step{min-height:56vh}.card{font-size:.86rem}.steps{padding-bottom:12vh;padding-left:36px}}
+@media (max-width:900px){#build .wrap{display:flex;flex-direction:column}#build .wrap>div:first-child{display:contents}#build h2{order:0}.sticky{order:1;position:sticky;top:70px;height:auto;z-index:2;padding:14px 0 10px;background:var(--green)}.steps{order:2;padding:10px 0 10vh 36px;margin-top:10px}.step{min-height:46vh}.card{font-size:.86rem;transform:none!important}}
 /* get: horizontal */
 #get{position:relative;background:var(--cream)}
 #get .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
@@ -280,25 +280,18 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
     <div>
       <h2>What we build for you</h2>
       <ol class="steps" id="steps"><div class="fill" id="fill"></div>
-        <li class="step" data-layer="l1"><small>STEP 1</small><b>Intake</b><p>Your CV, target roles, salary range, home city and radius, countries you can work in, and companies to avoid, including your current employer.</p></li>
-        <li class="step" data-layer="l2"><small>STEP 2</small><b>Your second brain</b><p>We turn your experience into a checked set of facts: roles, results, tools, qualifications, notice period, work rights. You read it once and approve it. Nothing outside it ever goes into an application.</p></li>
-        <li class="step" data-layer="l3"><small>STEP 3</small><b>Your agent, configured</b><p>Built around your second brain: the boards and career pages it watches, your radius and remote countries, your blocked companies, your daily limits, and the inbox it sends from. Then it runs every night.</p></li>
-        <li class="step" data-layer="l4"><small>STEP 4</small><b>It finds and researches, nightly</b><p>New roles near you and remote anywhere, posted in the last 72 hours. For each one: who is really hiring, brand or agency or recruiter, and whether there is a published or verified contact. Never a guessed address.</p></li>
-        <li class="step" data-layer="l5"><small>STEP 5</small><b>It rewrites your CV and writes the application</b><p>A fresh CV for this job, with the keywords its applicant tracking system scans for, plus a tailored email and cover letter. All from your second brain, nothing invented.</p></li>
-        <li class="step" data-layer="l6"><small>STEP 6</small><b>It applies and follows up in your name</b><p>By email to the contact, or through the employer's own form. At the recipient's morning, within daily limits, one application per company, then two polite follow-ups. You don't touch any of it.</p></li>
-        <li class="step" data-layer="l7"><small>STEP 7</small><b>A reply comes in. Now you touch it.</b><p>Follow-ups stop. You get an interview pack: the exact CV and letter that went out, the posting, and a summary of the company. You walk in knowing what you applied for.</p></li>
+        <li class="step" data-layer="l1"><small>01</small><b>Your second brain</b><p>From your CV and a short intake: a checked set of facts you approve once. Nothing outside it ever goes into an application.</p></li>
+        <li class="step" data-layer="l2"><small>02</small><b>Your agent</b><p>Configured to your roles, your radius, remote anywhere, blocked companies and the inbox it sends from.</p></li>
+        <li class="step" data-layer="l3"><small>03</small><b>Every night</b><p>Finds new roles, checks who is hiring, rewrites your CV with the posting's keywords, writes the letter, applies in your name, follows up twice.</p></li>
+        <li class="step" data-layer="l4"><small>04</small><b>When someone replies</b><p>You get an interview pack: what was sent, the posting, a summary of the company. The only part you touch.</p></li>
       </ol>
     </div>
     <div class="sticky"><div class="card" id="card" aria-label="An application assembling as you scroll">
       <div class="bar"><b id="cardTitle">Your search</b><span class="pill" id="cardPill">Step 1</span></div>
-      <div class="layer" id="l1"><h4>YOU TOLD US</h4><dl class="kv"><dt>Looking for</dt><dd>Marketing or e-commerce manager</dd><dt>Where</dt><dd>Within 30 km of home, or remote anywhere</dd><dt>Avoid</dt><dd>Current employer and its group companies</dd></dl></div>
-      <div class="layer" id="l2"><h4>SECOND BRAIN, APPROVED BY YOU ONCE</h4><p>Six years running paid media and marketplace listings. Managed a 140-product catalogue across the US and UK. Two seasonal launches. Tools: Amazon Ads, Google Ads, Excel.</p></div>
-      <div class="layer" id="l3"><h4>ROLE FOUND</h4><dl class="kv"><dt>Role</dt><dd>Amazon Advertising Manager, hybrid, 12 km from you</dd><dt>Company</dt><dd>Northfield Home</dd><dt>Why it fits</dt><dd>Asks for Sponsored Products and Sponsored Brands experience and monthly reporting</dd></dl></div>
-      <div class="layer" id="l4"><h4>EMPLOYER RESEARCH</h4><dl class="kv"><dt>Type</dt><dd>Direct brand, hiring for its own team</dd><dt>Contact</dt><dd>Careers address published on the company website</dd></dl></div>
-      <div class="layer" id="l5b"><h4>CV, REWRITTEN FOR THIS JOB</h4><p class="cvline">Summary now leads with <mark>Sponsored Brands</mark>, <mark>search term optimisation</mark> and <mark>monthly reporting</mark>, the three terms this posting is scanned for. Nothing added that isn't in your second brain.</p></div>
-      <div class="layer mail" id="l5"><h4>EMAIL, WRITTEN FROM YOUR SECOND BRAIN</h4><b>Subject: Amazon Advertising Manager application</b><p>Your post mentions rebuilding the Sponsored Brands structure before the spring range launches. That is close to the work I do now.</p><p>I manage Amazon advertising for a home goods company with 140 products across the US and UK. I plan the campaigns, review search terms each week and report results to the sales team.</p></div>
-      <div class="layer" id="l6"><div class="actions"><span class="ok" id="approve">Sent 08:40, recipient's time</span><span>CV + cover letter attached</span></div></div>
-      <div class="layer" id="l7"><h4>REPLY RECEIVED. INTERVIEW PACK</h4><dl class="kv"><dt>Interview</dt><dd>Thursday 10:00 with the Head of E-commerce</dd><dt>You sent</dt><dd>CV v. Northfield, cover letter, the email above</dd><dt>Company</dt><dd>Home goods brand, 140 products, US and UK, rebuilding Sponsored Brands before spring. Hiring manager joined in 2024.</dd></dl></div>
+      <div class="layer" id="l1"><h4>SECOND BRAIN, APPROVED BY YOU</h4><p class="cvline">Six years running paid media and marketplace listings. 140-product catalogue, US and UK. Two seasonal launches. Tools: Amazon Ads, Google Ads, Excel. Can work in: UK, Pakistan. Notice: one month.</p></div>
+      <div class="layer" id="l2"><h4>AGENT</h4><dl class="kv"><dt>Looking for</dt><dd>Marketing or e-commerce manager</dd><dt>Where</dt><dd>Within 30 km of home, or remote anywhere</dd><dt>Blocked</dt><dd>Current employer and group</dd><dt>Sends from</dt><dd>sam.carter@searchjob.io, replies forwarded</dd></dl></div>
+      <div class="layer" id="l3"><h4>LAST NIGHT</h4><dl class="kv"><dt>Found</dt><dd>Amazon Advertising Manager, Northfield Home, hybrid, 12 km</dd><dt>Employer</dt><dd>Direct brand. Careers address on company site</dd><dt>CV</dt><dd>Rewritten: <mark>Sponsored Brands</mark>, <mark>search term optimisation</mark>, <mark>monthly reporting</mark></dd><dt>Sent</dt><dd>08:40 their time, with cover letter. Follow-ups day 4 and 9</dd></dl></div>
+      <div class="layer" id="l4"><h4>REPLY RECEIVED. INTERVIEW PACK</h4><dl class="kv"><dt>Interview</dt><dd>Thursday 10:00 with the Head of E-commerce</dd><dt>You sent</dt><dd>CV v. Northfield, cover letter, the email</dd><dt>Company</dt><dd>Home goods brand, 140 products, US and UK, rebuilding Sponsored Brands before spring.</dd></dl></div>
       <p class="ex">Example. The person and company are fictional.</p>
     </div></div>
   </div>
@@ -466,7 +459,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   // scroll driver
   const hdr = document.getElementById('hdr'), rail = document.getElementById('rail'), hero = document.getElementById('hero');
   const steps = [...document.querySelectorAll('.step')], layers = [...document.querySelectorAll('.layer')], card = document.getElementById('card'), fill = document.getElementById('fill'), stepsEl = document.getElementById('steps');
-  const titles = ['Intake', 'Second brain', 'Agent configured', 'Role found and checked', 'CV rewritten', 'Sent in your name', 'Interview pack'];
+  const titles = ['Second brain', 'Agent', 'Every night', 'Interview pack'];
   const get = document.getElementById('get'), track = document.getElementById('track');
   const lines = [...document.querySelectorAll('#honest .line')], rows = [...document.querySelectorAll('#ledger .row:not(.h)')];
   lines.forEach(l => { l.innerHTML = l.innerHTML.split(/\s+(?![^<]*>)/).map(w => `<span class="wd">${w}</span>`).join(' '); });
@@ -481,8 +474,8 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
     const inBuild = buildRect.top < innerHeight * .6 && buildRect.bottom > innerHeight * .4;
     steps.forEach((s, i) => s.classList.toggle('on', inBuild && i === best));
     const compact = innerWidth < 900; layers.forEach((l, i) => l.classList.toggle('on', inBuild ? (compact ? i === best : i <= best) : false));
-    if (inBuild) { document.getElementById('cardTitle').textContent = titles[best]; document.getElementById('cardPill').textContent = 'Step ' + (best + 1); }
-    if (inBuild && best === 5 && !approvedOnce) { approvedOnce = true; document.getElementById('approve').classList.add('flash'); }
+    if (inBuild) { document.getElementById('cardTitle').textContent = titles[best]; document.getElementById('cardPill').textContent = '0' + (best + 1); }
+    
     // glowing line fill up to the active step's dot
     const sr = stepsEl.getBoundingClientRect(), ar = steps[best].getBoundingClientRect();
     fill.style.height = inBuild ? Math.max(0, ar.top + ar.height / 2 - sr.top) + 'px' : '0px';
