@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tell us about your search</title>
+<meta name="description" content="Tell us about your search. No payment to apply. We reply either way.">
+<meta property="og:title" content="Tell us about your search"><meta property="og:description" content="Tell us about your search. No payment to apply. We reply either way."><meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28"><span data-cfg="brand"></span><small class="tld">.io</small></a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="how-it-works.html">How it works</a><a href="what-you-get.html">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a>
+    <a class="btn mobile-only" href="apply.html">Tell us about your search</a>
+  </nav>
+  <a class="btn" href="apply.html">Tell us about your search</a>
+</div></header>
+<main id="main">
+
+<div class="wrap intro"><h1>Tell us about your search</h1><p>Five short steps. We read every one and reply within a day with pricing and the next step, or an honest no if we can't run your field. Nothing is saved until you press Send, and nothing is charged.</p></div>
+<section class="tight"><div class="wrap" style="max-width:760px">
+<form class="form" id="applyForm" method="POST" action="thank-you.html" enctype="multipart/form-data" name="build-application" data-netlify="true" netlify-honeypot="company-website" novalidate>
+  <input type="hidden" name="form-name" value="build-application">
+  <p style="display:none"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+  <div class="progress" aria-hidden="true"><span class="now"></span><span></span><span></span><span></span><span></span></div>
+  <p class="fine" id="stepLabel" style="margin:0 0 18px">Step 1 of 5: You</p>
+
+  <fieldset class="fstep on" data-step="1"><legend class="display" style="font-size:1.4rem;margin-bottom:16px">You</legend>
+    <div class="row"><div class="field"><label for="name">Full name</label><input id="name" name="name" required autocomplete="name"><p class="err">Please enter your name.</p></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"><p class="err">Please enter a valid email.</p></div></div>
+    <div class="row"><div class="field"><label for="country">Country of residence</label><input id="country" name="country" required autocomplete="country-name"><p class="err">Please enter your country.</p></div>
+    <div class="field"><label for="tz">Time zone</label><input id="tz" name="timezone" required placeholder="e.g. GMT+5"><p class="err">Please enter your time zone.</p></div></div>
+    <div class="field"><label for="link">LinkedIn or portfolio link <small>(optional)</small></label><input id="link" name="link" type="url" placeholder="https://"></div>
+  </fieldset>
+
+  <fieldset class="fstep" data-step="2"><legend class="display" style="font-size:1.4rem;margin-bottom:16px">Your search</legend>
+    <div class="row"><div class="field"><label for="situation">Current situation</label><select id="situation" name="situation" required><option value="">Choose</option><option>Employed</option><option>Unemployed</option><option>Freelance</option><option>Other</option></select><p class="err">Please choose one.</p></div>
+    <div class="field"><label for="field">Field</label><select id="field" name="field" required><option value="">Choose</option><option>Amazon advertising</option><option>Marketplace or account management</option><option>Brand management</option><option>E-commerce management</option><option>Other</option></select><p class="err">Please choose one.</p></div></div>
+    <div class="field"><label for="roles">Target roles <small>(up to three)</small></label><input id="roles" name="target_roles" required placeholder="e.g. Amazon PPC Manager, Marketplace Manager"><p class="err">Please list at least one role.</p></div>
+    <div class="row"><div class="field"><label for="years">Years of relevant experience</label><input id="years" name="years" type="number" min="0" max="60" required><p class="err">Please enter a number.</p></div>
+    <div class="field"><label for="worktype">Work type</label><select id="worktype" name="work_type" required><option value="">Choose</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Freelance</option></select><p class="err">Please choose one.</p></div></div>
+    <div class="row"><div class="field"><label for="homecity">Home city</label><input id="homecity" name="home_city" required placeholder="e.g. Lahore"><p class="err">Please enter your home city.</p></div>
+    <div class="field"><label for="radiuskm">Radius for on-site or hybrid roles, km</label><input id="radiuskm" name="radius_km" type="number" min="0" max="500" value="30" required><p class="err">0 means remote only.</p></div></div>
+    <div class="row"><div class="field"><label for="mode">Work mode</label><select id="mode" name="work_mode" required><option value="">Choose</option><option>Remote and near me</option><option>Remote only</option><option>Near me only</option></select><p class="err">Please choose one.</p></div>
+    <div class="field"><label for="tcountries">Target countries</label><input id="tcountries" name="target_countries" required><p class="err">Please enter at least one country.</p></div></div>
+    <div class="field"><label for="rights">Countries where you have the right to work</label><input id="rights" name="work_rights" required><p class="err">Please tell us where you can legally work.</p></div>
+    <div class="row"><div class="field"><label for="salary">Salary or rate range and currency <small>(optional)</small></label><input id="salary" name="salary" placeholder="e.g. 60k to 75k USD"></div>
+    <div class="field"><label for="notice">Notice period <small>(optional)</small></label><input id="notice" name="notice_period"></div></div>
+  </fieldset>
+
+  <fieldset class="fstep" data-step="3"><legend class="display" style="font-size:1.4rem;margin-bottom:16px">Your background</legend>
+    <div class="field"><label for="cv">CV upload <small>(PDF or DOCX, 5 MB maximum)</small></label><input id="cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><p class="err">Please attach a PDF or DOCX under 5 MB.</p></div>
+    <div class="field"><label for="skills">Main skills and tools</label><textarea id="skills" name="skills" rows="3" required></textarea><p class="err">Please list your main skills and tools.</p></div>
+    <div class="field"><label for="langs">Languages you can work in</label><input id="langs" name="languages" required><p class="err">Please list at least one language.</p></div>
+    <div class="field"><label for="avoid">Companies to avoid, including your current employer <small>(optional)</small></label><textarea id="avoid" name="blocked_companies" rows="2"></textarea></div>
+  </fieldset>
+
+  <fieldset class="fstep" data-step="4"><legend class="display" style="font-size:1.4rem;margin-bottom:16px">Fit</legend>
+    <div class="field"><label for="hardest">What is the hardest part of your search?</label><textarea id="hardest" name="hardest_part" rows="3" required></textarea><p class="err">A sentence or two is enough.</p></div>
+    <div class="row"><div class="field"><label for="sent30">Applications sent in the last 30 days <small>(optional)</small></label><input id="sent30" name="applications_30d" type="number" min="0"></div>
+    <div class="field"><label for="pkg">How soon do you want to start? <small>(optional)</small></label><select id="pkg" name="package" ><option value="">Choose</option><option>This week</option><option>This month</option><option>Just looking</option></select></div></div>
+    <div class="field"><label for="heard">How did you hear about us? <small>(optional)</small></label><input id="heard" name="referral"></div>
+  </fieldset>
+
+  <fieldset class="fstep" data-step="5"><legend class="display" style="font-size:1.4rem;margin-bottom:16px">Consent</legend>
+    <div class="field"><label class="check"><input type="checkbox" name="confirm_accurate" required> I confirm my information is accurate.</label>
+    <label class="check"><input type="checkbox" name="consent_data" required> I agree to my data being used to review my application, as described in the <a href="privacy.html" target="_blank">privacy policy</a>.</label>
+    <label class="check"><input type="checkbox" name="understand_no_guarantee" required> I understand that interviews and job offers are not guaranteed.</label>
+    <label class="check"><input type="checkbox" name="consent_apply" required> I understand that applications will be sent on my behalf, written from a second brain I approve first.</label>
+    <label class="check"><input type="checkbox" name="marketing_optin"> Email me about the service. <small>(optional)</small></label>
+    <p class="err">Please tick the four required boxes.</p></div>
+    <p class="fine">We never ask for passwords, ID documents, bank details, date of birth, religion, health information, marital status or a photo. If a form ever does, it isn't ours.</p>
+  </fieldset>
+
+  <div class="fnav"><button type="button" class="btn secondary" id="back" style="visibility:hidden">Back</button><button type="button" class="btn" id="next">Continue</button><button type="submit" class="btn amber" id="submit" style="display:none">Send</button></div>
+</form>
+</div></section>
+<script>
+(() => {
+  const S = window.SITE, f = document.getElementById('applyForm'), steps = [...f.querySelectorAll('.fstep')], names = ['You','Your search','Your background','Fit','Consent'];
+  let i = 0;
+  if (S.formEndpoint && S.formEndpoint !== 'netlify') f.action = S.formEndpoint;
+  const show = () => { steps.forEach((s, k) => s.classList.toggle('on', k === i)); f.querySelectorAll('.progress span').forEach((p, k) => { p.className = k < i ? 'done' : k === i ? 'now' : ''; });
+    document.getElementById('stepLabel').textContent = `Step ${i + 1} of 5: ${names[i]}`; document.getElementById('back').style.visibility = i ? 'visible' : 'hidden';
+    document.getElementById('next').style.display = i === 4 ? 'none' : ''; document.getElementById('submit').style.display = i === 4 ? '' : 'none'; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const valid = () => { let ok = true; steps[i].querySelectorAll('.field').forEach(fl => { let bad = false; fl.querySelectorAll('input,select,textarea').forEach(el => { if (el.type === 'checkbox') { if (el.required && !el.checked) bad = true; }
+      else if (el.type === 'file') { const fi = el.files[0]; if (el.required && !fi) bad = true; if (fi && (fi.size > 5 * 1024 * 1024 || !/\.(pdf|docx)$/i.test(fi.name))) bad = true; }
+      else if (!el.checkValidity()) bad = true; }); fl.classList.toggle('invalid', bad); if (bad) ok = false; });
+    if (!ok) steps[i].querySelector('.invalid input,.invalid select,.invalid textarea')?.focus(); return ok; };
+  document.getElementById('next').onclick = () => { if (valid()) { i++; show(); } };
+  document.getElementById('back').onclick = () => { i--; show(); };
+  f.addEventListener('submit', e => { if (!valid()) { e.preventDefault(); return; } if (!S.formEndpoint) { e.preventDefault(); location.href = 'thank-you.html#demo'; } });
+  f.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('input', () => el.closest('.field')?.classList.remove('invalid')));
+})();
+</script>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28"><span data-cfg="brand"></span><small class="tld">.io</small></a><p style="margin-top:12px;max-width:40ch">You build your second brain once. We find the roles, research the employer, write the application and send it for you.</p></div>
+    <div><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="what-you-get.html">What you get</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li><li><a href="apply.html">Tell us about your search</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refund policy</a></li><li>Email: <a data-mail href="#"></a></li></ul></div>
+  </div>
+  <div class="legal"><p style="max-width:none"><span data-cfg="legalName"></span>, <span data-cfg="address"></span>.</p><p style="max-width:none;margin-top:6px">We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

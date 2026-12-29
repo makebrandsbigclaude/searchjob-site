@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" width="720" height="160" role="img" aria-label="SearchJob.io">
+  <rect x="8" y="8" width="144" height="144" rx="34" fill="#17443A"/><circle cx="72" cy="70" r="30" fill="none" stroke="#FAF8F3" stroke-width="13"/><path d="M95 93l26 26" stroke="#FAF8F3" stroke-width="14" stroke-linecap="round"/><path d="M58 71l10 10 18-20" fill="none" stroke="#D98E32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="184" y="108" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="92" letter-spacing="-2" fill="#17443A">SearchJob</text>
+  <text x="640" y="108" font-family="Instrument Sans,Arial,sans-serif" font-weight="500" font-size="40" fill="#D98E32">.io</text>
+</svg>

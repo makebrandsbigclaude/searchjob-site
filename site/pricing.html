@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing and what's included</title>
+<meta name="description" content="Clear pricing for job research and application writing. No job or interview guarantees.">
+<meta property="og:title" content="Pricing and what's included"><meta property="og:description" content="Clear pricing for job research and application writing. No job or interview guarantees."><meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28"><span data-cfg="brand"></span><small class="tld">.io</small></a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="how-it-works.html">How it works</a><a href="what-you-get.html">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a>
+    <a class="btn mobile-only" href="apply.html">Tell us about your search</a>
+  </nav>
+  <a class="btn" href="apply.html">Tell us about your search</a>
+</div></header>
+<main id="main">
+
+<div class="wrap intro"><h1>Pricing</h1><p>Pricing is shared after we read your intake and confirm we can run your field. You'll know the full cost and what's included before you decide. There is no charge to submit.</p></div>
+<section class="tight"><div class="wrap">
+  <div id="priceUnconfirmed" class="tile" style="max-width:62ch"><h3>What the build includes</h3><ul class="list"><li>Intake call and your second brain, built and approved</li><li>Your agent, configured to your roles, radius, remote countries and blocked companies</li><li>A sending inbox for your search, or your own connected</li><li>Nightly search, employer research and contact finding</li><li>A rewritten CV, email and cover letter for every application</li><li>Sending and two follow-ups, in your name</li><li>A live tracker of every application</li><li>An interview pack for every reply</li><li>First week run together, then handed over</li></ul><div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn secondary" data-calendly href="#" hidden>Book a 15-minute call</a></div></div>
+  <div id="priceGrid" class="grid3" style="display:none;margin-top:0">
+    <div class="tile"><h3 data-p="foundation.name"></h3><p class="display" style="font-size:2rem;margin:8px 0"><span data-p="foundation.price"></span> <small style="font-size:1rem;color:var(--muted)" data-p="foundation.unit"></small></p><ul class="list"><li>Fact sheet</li><li>One improved CV</li><li>Target-role plan</li></ul></div>
+    <div class="tile" style="border-color:var(--green)"><h3 data-p="build.name"></h3><p class="display" style="font-size:2rem;margin:8px 0"><span data-p="build.price"></span> <small style="font-size:1rem;color:var(--muted)" data-p="build.unit"></small></p><ul class="list"><li>Everything in Foundation</li><li>Up to <span data-p="build.limit"></span> researched and tailored applications</li><li>Cover letters and contact search</li><li>Tracker and follow-up drafts</li></ul></div>
+    <div class="tile"><h3 data-p="focused.name"></h3><p class="display" style="font-size:2rem;margin:8px 0"><span data-p="focused.price"></span> <small style="font-size:1rem;color:var(--muted)" data-p="focused.unit"></small></p><ul class="list"><li>Up to <span data-p="focused.limit"></span> applications</li><li>Up to three CV versions</li><li>Weekly review by email</li></ul></div>
+  </div>
+</div></section>
+<section class="quiet"><div class="wrap two">
+  <div><h2>When do I pay?</h2><p class="lead">After we've read your intake and confirmed we can run your field, we send the price and what's included. If you go ahead, you get an invoice and the build starts. If we can't run your field, we say so and nothing is charged.</p></div>
+  <div><h2>What counts as an application?</h2><p class="lead">A role we have researched, a CV rewritten for it, an email and cover letter written from your second brain, and all of it sent on your behalf: by email to a published or verified contact, or through the employer's form. It does not mean answered, and it does not mean an interview.</p></div>
+  <div><h2>Refunds</h2><p class="lead" id="refundText">Refund terms are confirmed with your build offer. <a href="refunds.html">Read the refund policy</a>.</p></div>
+</div></section>
+<script>
+(() => { const S = window.SITE; if (!S.pricesConfirmed) return;
+  document.getElementById('priceUnconfirmed').style.display = 'none'; document.getElementById('priceGrid').style.display = '';
+  document.querySelectorAll('[data-p]').forEach(el => { const [k, f] = el.dataset.p.split('.'); el.textContent = S.prices[k][f]; });
+  if (S.refundPolicyConfirmed) document.getElementById('refundText').innerHTML = 'Full refund before your second brain is delivered, then a pro-rata refund for unused applications. <a href="refunds.html">Read the refund policy</a>.';
+})();
+</script>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28"><span data-cfg="brand"></span><small class="tld">.io</small></a><p style="margin-top:12px;max-width:40ch">You build your second brain once. We find the roles, research the employer, write the application and send it for you.</p></div>
+    <div><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="what-you-get.html">What you get</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li><li><a href="apply.html">Tell us about your search</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refund policy</a></li><li>Email: <a data-mail href="#"></a></li></ul></div>
+  </div>
+  <div class="legal"><p style="max-width:none"><span data-cfg="legalName"></span>, <span data-cfg="address"></span>.</p><p style="max-width:none;margin-top:6px">We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

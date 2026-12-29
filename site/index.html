@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SearchJob: stop applying, start choosing between offers</title>
+<meta name="description" content="Build your second brain once. We find roles near you and remote anywhere, rewrite your CV for each, and apply in your name every night. Expect multiple offers from multiple companies.">
+<meta property="og:title" content="SearchJob: stop applying, start choosing between offers"><meta property="og:description" content="You build your second brain once. We find the roles, research the employer, write the application and send it for you."><meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--green:#17443A;--green-deep:#0C2620;--green-soft:#DCEBE3;--cream:#FAF8F3;--ink:#1C2321;--ink-2:#3E4845;--muted:#6B7572;--line:#DCD8CE;--amber:#D98E32;--amber-soft:#F6DDB8;--amber-ink:#8A5415;--white:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;padding:16px 28px;border-radius:999px;border:1.5px solid var(--green);background:var(--green);color:#fff;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(23,68,58,.28)}.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:transparent;color:var(--green)}.btn.ghost:hover{box-shadow:none;background:var(--green-soft)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:var(--ink)}.btn.amber:hover{box-shadow:0 12px 30px rgba(217,142,50,.35)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:12px}
+/* grain + cursor glow */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(217,142,50,.22),rgba(217,142,50,0) 60%);transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+#rail{position:fixed;left:0;top:0;height:3px;width:0;background:var(--amber);z-index:80}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(250,248,243,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.4rem;color:var(--green)}
+.brand img{width:36px;height:36px}
+.brand small{font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:.8rem;color:var(--amber);margin-left:2px}
+.links{display:flex;gap:28px;align-items:center;font-weight:500;font-size:.95rem}
+.links a{text-decoration:none;color:var(--ink-2);position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.links a.btn{color:#fff;padding:12px 22px}
+@media (max-width:860px){.links a:not(.btn){display:none}}
+/* hero */
+#hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;perspective:1200px}
+#sky{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,var(--cream) 0,rgba(250,248,243,.9) 28%,rgba(250,248,243,0) 60%);pointer-events:none}
+#hero .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:120px}
+.eyebrow{color:var(--green);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:12px;font-size:.95rem}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--amber)}
+h1{font-size:clamp(3rem,8.2vw,8.6rem);max-width:11ch}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .w span{display:inline-block;transform:translateY(112%) rotate(4deg);animation:rise 1s var(--ease) forwards}
+h1 .hl{position:relative;display:inline-block;font-style:italic;font-weight:400;color:var(--green)}
+h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.18em;background:var(--amber);z-index:-1;transform:scaleX(0);transform-origin:left;animation:sweep .8s 1.1s var(--ease) forwards;opacity:.9}
+@keyframes rise{to{transform:none}}@keyframes sweep{to{transform:scaleX(1)}}
+.sub{font-size:clamp(1.15rem,1.6vw,1.45rem);color:var(--ink-2);max-width:46ch;margin-top:30px;opacity:0;animation:fade .9s .6s forwards}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:fade .9s .8s forwards}
+.fine{font-size:.9rem;color:var(--muted);margin-top:16px;opacity:0;animation:fade .9s 1s forwards}
+.fine b{color:var(--ink);font-weight:600}
+@keyframes fade{to{opacity:1}}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:.74rem;color:var(--muted);letter-spacing:.14em;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.hint i{width:1px;height:44px;background:var(--amber);display:block;animation:drop 1.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee of roles */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);padding:18px 0;position:relative;z-index:2}
+.marq .inner{display:flex;gap:48px;white-space:nowrap;will-change:transform;font-family:Fraunces,Georgia,serif;font-size:clamp(1.2rem,2.2vw,1.8rem);color:var(--ink-2)}
+.marq span{position:relative}
+.marq span.x{color:var(--muted)}.marq span.x::after{content:"";position:absolute;left:0;right:0;top:55%;height:3px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.marq span.x.on::after{transform:scaleX(1)}
+.marq span.keep{color:var(--green);font-weight:600}
+/* filter + compare */
+#filter{padding:clamp(70px,12vh,140px) 0 clamp(40px,8vh,80px)}
+.big{font-size:clamp(2rem,4.2vw,4.2rem);max-width:20ch;line-height:1.08}
+.big em{font-style:normal;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--amber);text-decoration-thickness:4px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.compare{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;margin-top:clamp(40px,7vh,80px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--white);font-size:.98rem}
+.compare>div{padding:18px 22px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:flex;align-items:center}
+.compare>div:nth-child(4n){border-right:0}.compare>div:nth-last-child(-n+4){border-bottom:0}
+.compare .h{background:#F2F0E9;font-weight:600;font-size:.9rem}
+.compare .lw{background:var(--green-soft);font-weight:600;color:var(--green)}
+.compare .h.lw{background:var(--green);color:#fff}
+.compare .q{color:var(--ink-2)}
+.k{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:10px;font-size:.8rem;font-weight:700;flex:0 0 auto}
+.k.y{background:var(--green);color:#fff}.k.n{background:#F1D9D3;color:#A33A2A}.k.m{background:var(--amber-soft);color:var(--amber-ink)}
+@media (max-width:760px){.compare{grid-template-columns:1fr;font-size:.95rem}.compare>div{border-right:0}.compare .h:not(:first-child){display:none}.compare>div:nth-child(4n+1):not(.h){background:#F7F5EF;font-weight:600;border-top:6px solid var(--cream)}}
+/* curved joins */
+.curve{position:relative}
+.curve::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:inherit;border-radius:60px 60px 0 0/60px 60px 0 0}
+/* why, price */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(30px,5vh,56px)}
+.why div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px}
+.why b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.35rem;display:block;margin-bottom:6px}
+.why p{color:var(--ink-2);font-size:.97rem}
+.why div:last-child{background:var(--green);border-color:var(--green)}.why div:last-child b{color:#fff}.why div:last-child p{color:#C9DBD2}
+#price{padding:clamp(70px,12vh,140px) 0;background:var(--white)}
+#price h2{font-size:clamp(3rem,8vw,8rem);line-height:.95}
+.pricebox{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:36px}
+.inc,.buy{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--cream)}
+.inc h3{font-size:1.1rem;margin-bottom:14px}
+.inc ul{list-style:none;display:grid;gap:10px}.inc li{padding-left:26px;position:relative;color:var(--ink-2)}
+.inc li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.buy{background:var(--green);color:#fff;border-color:var(--green);display:flex;flex-direction:column;align-items:flex-start}
+.buy .num{font-family:Fraunces,Georgia,serif;font-size:4rem;line-height:1}.buy .unit{color:#C9DBD2;margin-bottom:22px}
+.buy .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.buy .fine{color:#C9DBD2}
+@media (max-width:860px){.why,.pricebox{grid-template-columns:1fr}}
+
+/* near, cv */
+/* near */
+#near{padding:clamp(70px,12vh,140px) 0}
+#near .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+#near h2{font-size:clamp(2rem,4vw,3.8rem)}
+.lead{font-size:1.12rem;color:var(--ink-2);margin-top:16px;max-width:52ch}
+.dial{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}
+.dial label{font-weight:600;display:block;margin-bottom:10px}
+.dial input[type=range]{width:100%;accent-color:var(--green)}
+.legend{display:grid;gap:6px;margin-top:14px;font-size:.9rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.legend .g{background:var(--green)}.legend .a{background:var(--amber)}.legend .x{background:#C9C4B8}
+.radar{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+.radar canvas{width:100%;height:100%;display:block}
+.radar .home{position:absolute;left:50%;top:50%;transform:translate(-50%,14px);font-size:.72rem;letter-spacing:.1em;color:var(--green);font-weight:600}
+/* cv */
+#cv{padding:clamp(70px,12vh,140px) 0;background:var(--white)}
+#cv h2{font-size:clamp(2rem,4vw,3.8rem);max-width:16ch}
+.cvgrid{display:grid;grid-template-columns:1fr auto 1.1fr;gap:22px;align-items:center;margin-top:36px}
+.post,.resume{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--cream);font-size:.95rem;line-height:1.6}
+.post h4,.resume h4{font-size:.74rem;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.post b{background:var(--amber-soft);padding:0 4px;border-radius:4px;transition:background .4s}
+.post b.off{background:transparent}
+.resume{background:var(--white);box-shadow:0 20px 50px rgba(28,35,33,.1)}
+.rh{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.rh span{color:var(--muted)}
+.resume p{margin-top:8px}.resume em{font-style:normal;font-weight:600}
+.resume mark{background:transparent;color:inherit;padding:0 4px;border-radius:4px;transition:background .5s var(--ease),color .5s}
+.resume mark.on{background:var(--green);color:#fff}
+.arrow{position:relative;width:120px;height:200px}
+.fly{position:absolute;left:0;top:0;font-size:.8rem;font-weight:600;background:var(--amber);color:var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:translate(-40px,0);transition:opacity .4s,transform .6s var(--ease)}
+.fly.go{opacity:1;transform:translate(60px,0)}.fly.done{opacity:0;transform:translate(160px,0)}
+@media (max-width:860px){#near .two,.cvgrid{grid-template-columns:1fr}.arrow{display:none}}
+
+/* build */
+#build{background:var(--green);color:#E7F0EC;position:relative;margin-top:60px}
+#build .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,110px);position:relative}
+#build h2{color:#fff;font-size:clamp(2.2rem,4.6vw,4.2rem);padding-top:clamp(50px,10vh,110px);max-width:12ch}
+.steps{list-style:none;padding:0 0 32vh 44px;position:relative;margin-top:30px}
+.steps::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.14)}
+.steps .fill{position:absolute;left:10px;top:0;width:2px;height:0;background:var(--amber);box-shadow:0 0 18px var(--amber)}
+.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;position:relative;opacity:.22;transition:opacity .5s,transform .5s var(--ease);transform:translateX(0)}
+.step::before{content:"";position:absolute;left:-40px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid rgba(255,255,255,.3);transform:translateY(-50%);transition:background .3s,box-shadow .3s,border-color .3s}
+.step.on{opacity:1;transform:translateX(6px)}
+.step.on::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 8px rgba(217,142,50,.18),0 0 24px var(--amber)}
+.step b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(1.7rem,2.8vw,2.7rem);display:block;line-height:1.08;color:#fff}
+.step small{display:block;color:#F0C98A;font-weight:600;font-size:.82rem;margin-bottom:14px;letter-spacing:.08em}
+.step p{color:#C9DBD2;margin-top:14px;max-width:40ch;font-size:1.08rem}
+.sticky{position:sticky;top:0;height:100vh;display:grid;align-items:center;perspective:1400px}
+.card{backface-visibility:hidden;background:var(--white);color:var(--ink);border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font-size:.93rem;transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#F2F0E9;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.bar b{color:var(--ink)}
+.pill{padding:4px 11px;border-radius:999px;background:var(--amber);color:var(--ink);font-weight:600;font-size:.78rem}
+.layer{padding:0 20px;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(12px);transition:opacity .55s var(--ease),transform .55s var(--ease),max-height .55s var(--ease),padding .55s;max-height:0;overflow:hidden}
+.layer.on{opacity:1;transform:none;max-height:420px;padding-top:14px;padding-bottom:14px}
+.layer:last-of-type{border-bottom:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}.kv dt{color:var(--muted)}
+.layer h4{font-size:.74rem;letter-spacing:.08em;text-transform:none;color:var(--muted);font-weight:600;margin-bottom:6px}
+.mail p{margin-top:6px;color:var(--ink-2)}
+.cvline{color:var(--ink-2)}.cvline mark{background:var(--amber-soft);color:var(--ink);padding:0 4px;border-radius:4px}
+.actions{display:flex;gap:8px}.actions span{padding:9px 16px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:.86rem}
+.actions span.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.actions span.ok.flash{animation:flash .8s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,142,50,.9)}100%{box-shadow:0 0 0 22px rgba(217,142,50,0)}}
+.ex{font-size:.76rem;color:var(--muted);padding:10px 20px;background:#FBFAF7}
+@media (max-width:900px){#build .wrap{grid-template-columns:1fr}.sticky{position:sticky;top:76px;height:auto;z-index:2;padding:8px 0}.step{min-height:56vh}.card{font-size:.86rem}.steps{padding-bottom:12vh;padding-left:36px}}
+/* get: horizontal */
+#get{position:relative;background:var(--cream)}
+#get .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#get .pin>.wrap{width:100%}
+#get h2{font-size:clamp(2.2rem,4.6vw,4.2rem);margin-bottom:34px;max-width:14ch}
+.track{display:flex;gap:20px;will-change:transform;padding-left:clamp(18px,4vw,44px);width:max-content}
+.tile{flex:0 0 min(78vw,380px);background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(28,35,33,.12)}
+.tile h3{font-size:1.6rem}.tile p{color:var(--ink-2);margin-top:10px}
+.tile i{font-style:normal;font-family:Fraunces,Georgia,serif;font-size:6rem;line-height:.8;color:var(--amber);opacity:.18;position:absolute;right:16px;top:14px}
+.tile u{text-decoration:none;font-size:.8rem;font-weight:600;color:var(--green);letter-spacing:.06em}
+/* honesty */
+#honest{padding:clamp(90px,16vh,180px) 0;background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+#honest::before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(23,68,58,.9),rgba(28,35,33,0) 65%);pointer-events:none}
+#honest .wrap{position:relative}
+#honest .line{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,5vw,5rem);line-height:1.08;letter-spacing:-.025em;max-width:18ch;margin:0 auto 7vh;text-align:center}
+#honest .line .wd{display:inline-block;opacity:.16;transform:translateY(.3em);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+#honest .line.on .wd{opacity:1;transform:none}
+#honest .line span.a{color:var(--amber)}
+/* tracker */
+#track{padding:clamp(70px,12vh,140px) 0}
+#track h2{font-size:clamp(2.2rem,4.6vw,4rem);max-width:16ch}
+.ledger{margin-top:34px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--white)}
+.row{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1.2fr;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);align-items:center;opacity:0;transform:translateX(-22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.row.in{opacity:1;transform:none}
+.row.h{background:#F2F0E9;font-size:.84rem;font-weight:600;opacity:1;transform:none}
+.row:last-child{border-bottom:0}
+.st{font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--green-soft);color:var(--green);justify-self:start;white-space:nowrap}
+.st.a{background:#FBEBD5;color:var(--amber-ink)}
+@media (max-width:700px){.row{grid-template-columns:1fr 1fr;font-size:.9rem}.row.h div:nth-child(n+3),.row div:nth-child(4){display:none}}
+/* from + cta */
+#from{padding:clamp(70px,12vh,140px) 0;border-top:1px solid var(--line)}
+#from .two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+#from h2{font-size:clamp(2rem,3.8vw,3.4rem)}
+#from p{color:var(--ink-2);font-size:1.12rem;margin-top:16px;max-width:52ch}
+#from .note{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px;transform:rotate(1.2deg)}
+#cta{background:var(--green);color:#fff;padding:clamp(100px,18vh,220px) 0;text-align:center;position:relative;overflow:hidden}
+#cta::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 180deg at 50% 50%,rgba(217,142,50,.18),transparent 30%,transparent 70%,rgba(217,142,50,.18));animation:spin 30s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cta .wrap{position:relative}
+#cta h2{font-size:clamp(2.8rem,7.4vw,7rem);max-width:12ch;margin:0 auto;line-height:.98}
+#cta p{color:#C9DBD2;margin:26px auto 36px;max-width:46ch;font-size:1.18rem}
+footer{padding:44px 0 52px;font-size:.9rem;color:var(--ink-2)}
+footer .cols{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.ph{background:#FFF6E8;border:1.5px dashed var(--amber);color:var(--amber-ink);padding:1px 7px;border-radius:6px;font-weight:600}
+@media (max-width:860px){#from .two{grid-template-columns:1fr}#from .note{transform:none}#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w span{transform:none}h1 .hl::after{transform:none}.sub,.ctas,.fine{opacity:1}.reveal,.row{opacity:1;transform:none}.step{opacity:1}#honest .line .wd{opacity:1;transform:none}.layer{opacity:1;max-height:none;padding:14px 20px}.marq .inner{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<div id="rail" aria-hidden="true"></div>
+<header id="hdr"><div class="wrap nav">
+  <a class="brand" href="#"><img src="assets/mark.svg" alt="">SearchJob<small>.io</small></a>
+  <nav class="links" aria-label="Main"><a href="#build">What we build</a><a href="#get">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a class="btn" href="apply.html">Tell us about your search</a></nav>
+</div></header>
+
+<main id="main">
+<section id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">A job-search agent, built for you</p>
+    <h1 id="h1">Stop applying. Start <span class="hl">choosing</span> between offers.</h1>
+    <p class="sub">We build you a second brain and an agent that runs on it. Every night it finds the roles near your home and remote anywhere, rewrites your CV for each one with the keywords it is scanned for, applies in your name and follows up. You touch it once: when a recruiter replies. Expect multiple offers from multiple companies once it is running.</p>
+    <div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden>Book a 15-minute call</a><a class="btn ghost" href="#build">See what we build</a></div>
+    <p class="fine">For people who have sent hundreds of applications and heard nothing, and for people who want a better job than the one they have.</p>
+  </div>
+  <div class="hint" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="inner" id="marq"></div></div>
+
+<section id="filter"><div class="wrap">
+  <p class="big reveal">You sent two hundred applications and heard back from three. <span style="color:var(--green);font-style:italic">It wasn't you.</span> It was the method.</p>
+  <div class="why reveal"><div><b>The same CV everywhere.</b><p>Every posting is scanned for its own keywords. A CV written for none of them scores on none of them.</p></div><div><b>Applied late.</b><p>Most roles fill from the first few days of applicants. By the time you saw it on a board, the pile was already tall.</p></div><div><b>No research, no contact.</b><p>A form submission with no idea who is hiring, whether it's a recruiter, or where the real inbox is.</p></div><div><b>No follow-up.</b><p>One message, then silence. The reply you needed was two polite nudges away.</p></div><div><b>Tired.</b><p>Doing it properly for ten roles takes a weekend. Nobody does it properly for two hundred.</p></div><div><b>So the agent does it.</b><p>Every night, for every suitable role, exactly the same way, without getting tired.</p></div></div>
+  <div class="compare reveal" role="table" aria-label="How SearchJob compares">
+    <div class="h"></div><div class="h">Auto-apply bots</div><div class="h">Application agencies</div><div class="h lw">SearchJob</div>
+    <div class="q">What the application is built from</div><div><i class="k n">×</i>One CV, pasted everywhere</div><div><i class="k m">~</i>An assistant's reading of your CV</div><div class="lw"><i class="k y">✓</i>Your second brain: facts you checked and approved once</div>
+    <div class="q">Employer researched first</div><div><i class="k n">×</i>No</div><div><i class="k m">~</i>Sometimes</div><div class="lw"><i class="k y">✓</i>Every role: brand, agency or recruiter</div>
+    <div class="q">Contact addresses</div><div><i class="k n">×</i>Form-filled or guessed</div><div><i class="k m">~</i>Varies</div><div class="lw"><i class="k y">✓</i>Published or verified, never guessed</div>
+    <div class="q">Your CV</div><div><i class="k n">×</i>The same PDF everywhere</div><div><i class="k m">~</i>One rewrite at the start</div><div class="lw"><i class="k y">✓</i>Rewritten for every job with that posting's ATS keywords</div>
+    <div class="q">Where it looks</div><div><i class="k m">~</i>Wherever the board is</div><div><i class="k m">~</i>Remote boards</div><div class="lw"><i class="k y">✓</i>Within your radius, on-site and hybrid, plus remote anywhere</div>
+    <div class="q">Writing</div><div><i class="k n">×</i>One template, many jobs</div><div><i class="k m">~</i>Tailored at volume</div><div class="lw"><i class="k y">✓</i>Email and cover letter written per role from facts you approved</div>
+    <div class="q">Volume</div><div><i class="k m">~</i>Hundreds a week</div><div><i class="k m">~</i>Dozens a day</div><div class="lw"><i class="k y">✓</i>Every suitable role, nightly. Never padded with poor matches</div>
+    <div class="q">Promises</div><div><i class="k n">×</i>"3x more interviews"</div><div><i class="k n">×</i>"Land a job in 90 days"</div><div class="lw"><i class="k y">✓</i>None. Employers decide</div>
+  </div>
+</div></section>
+
+
+<section id="near"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Where we look</p>
+    <h2 class="reveal">Within reach of your front door. And anywhere, if it's remote.</h2>
+    <p class="lead reveal">Set your home and a radius. On-site and hybrid roles inside it are in. Remote roles are in from any country that will consider you. Everything else is out before you ever see it.</p>
+    <div class="dial reveal"><label for="radius">Radius around home: <b id="radiusLabel">30 km</b></label><input type="range" id="radius" min="5" max="150" value="30" step="5"><div class="legend"><span><i class="g"></i>On-site or hybrid, inside your radius</span><span><i class="a"></i>Remote, anywhere that accepts you</span><span><i class="x"></i>Out of reach, filtered out</span></div></div>
+  </div>
+  <div class="radar reveal"><canvas id="radar" aria-label="Roles inside and outside your radius" role="img"></canvas><div class="home">home</div></div>
+</div></section>
+
+<section id="build" class="curve">
+  <div class="wrap">
+    <div>
+      <h2>What we build for you</h2>
+      <ol class="steps" id="steps"><div class="fill" id="fill"></div>
+        <li class="step" data-layer="l1"><small>STEP 1</small><b>Intake</b><p>Your CV, target roles, salary range, home city and radius, countries you can work in, and companies to avoid, including your current employer.</p></li>
+        <li class="step" data-layer="l2"><small>STEP 2</small><b>Your second brain</b><p>We turn your experience into a checked set of facts: roles, results, tools, qualifications, notice period, work rights. You read it once and approve it. Nothing outside it ever goes into an application.</p></li>
+        <li class="step" data-layer="l3"><small>STEP 3</small><b>Your agent, configured</b><p>Built around your second brain: the boards and career pages it watches, your radius and remote countries, your blocked companies, your daily limits, and the inbox it sends from. Then it runs every night.</p></li>
+        <li class="step" data-layer="l4"><small>STEP 4</small><b>It finds and researches, nightly</b><p>New roles near you and remote anywhere, posted in the last 72 hours. For each one: who is really hiring, brand or agency or recruiter, and whether there is a published or verified contact. Never a guessed address.</p></li>
+        <li class="step" data-layer="l5"><small>STEP 5</small><b>It rewrites your CV and writes the application</b><p>A fresh CV for this job, with the keywords its applicant tracking system scans for, plus a tailored email and cover letter. All from your second brain, nothing invented.</p></li>
+        <li class="step" data-layer="l6"><small>STEP 6</small><b>It applies and follows up in your name</b><p>By email to the contact, or through the employer's own form. At the recipient's morning, within daily limits, one application per company, then two polite follow-ups. You don't touch any of it.</p></li>
+        <li class="step" data-layer="l7"><small>STEP 7</small><b>A reply comes in. Now you touch it.</b><p>Follow-ups stop. You get an interview pack: the exact CV and letter that went out, the posting, and a summary of the company. You walk in knowing what you applied for.</p></li>
+      </ol>
+    </div>
+    <div class="sticky"><div class="card" id="card" aria-label="An application assembling as you scroll">
+      <div class="bar"><b id="cardTitle">Your search</b><span class="pill" id="cardPill">Step 1</span></div>
+      <div class="layer" id="l1"><h4>YOU TOLD US</h4><dl class="kv"><dt>Looking for</dt><dd>Marketing or e-commerce manager</dd><dt>Where</dt><dd>Within 30 km of home, or remote anywhere</dd><dt>Avoid</dt><dd>Current employer and its group companies</dd></dl></div>
+      <div class="layer" id="l2"><h4>SECOND BRAIN, APPROVED BY YOU ONCE</h4><p>Six years running paid media and marketplace listings. Managed a 140-product catalogue across the US and UK. Two seasonal launches. Tools: Amazon Ads, Google Ads, Excel.</p></div>
+      <div class="layer" id="l3"><h4>ROLE FOUND</h4><dl class="kv"><dt>Role</dt><dd>Amazon Advertising Manager, hybrid, 12 km from you</dd><dt>Company</dt><dd>Northfield Home</dd><dt>Why it fits</dt><dd>Asks for Sponsored Products and Sponsored Brands experience and monthly reporting</dd></dl></div>
+      <div class="layer" id="l4"><h4>EMPLOYER RESEARCH</h4><dl class="kv"><dt>Type</dt><dd>Direct brand, hiring for its own team</dd><dt>Contact</dt><dd>Careers address published on the company website</dd></dl></div>
+      <div class="layer" id="l5b"><h4>CV, REWRITTEN FOR THIS JOB</h4><p class="cvline">Summary now leads with <mark>Sponsored Brands</mark>, <mark>search term optimisation</mark> and <mark>monthly reporting</mark>, the three terms this posting is scanned for. Nothing added that isn't in your second brain.</p></div>
+      <div class="layer mail" id="l5"><h4>EMAIL, WRITTEN FROM YOUR SECOND BRAIN</h4><b>Subject: Amazon Advertising Manager application</b><p>Your post mentions rebuilding the Sponsored Brands structure before the spring range launches. That is close to the work I do now.</p><p>I manage Amazon advertising for a home goods company with 140 products across the US and UK. I plan the campaigns, review search terms each week and report results to the sales team.</p></div>
+      <div class="layer" id="l6"><div class="actions"><span class="ok" id="approve">Sent 08:40, recipient's time</span><span>CV + cover letter attached</span></div></div>
+      <div class="layer" id="l7"><h4>REPLY RECEIVED. INTERVIEW PACK</h4><dl class="kv"><dt>Interview</dt><dd>Thursday 10:00 with the Head of E-commerce</dd><dt>You sent</dt><dd>CV v. Northfield, cover letter, the email above</dd><dt>Company</dt><dd>Home goods brand, 140 products, US and UK, rebuilding Sponsored Brands before spring. Hiring manager joined in 2024.</dd></dl></div>
+      <p class="ex">Example. The person and company are fictional.</p>
+    </div></div>
+  </div>
+</section>
+
+
+<section id="cv" class="curve"><div class="wrap">
+  <p class="eyebrow">Your CV, per job</p>
+  <h2 class="reveal">The posting says what it's scanning for. Your CV says it back.</h2>
+  <p class="lead reveal">Every application gets its own CV. We pull the terms the applicant tracking system is scanning for out of the posting and rewrite your summary, skills and bullet points around the ones that are true for you. Nothing is added that isn't in your second brain.</p>
+  <div class="cvgrid">
+    <div class="post reveal"><h4>THE POSTING</h4><p>We're hiring an Amazon Advertising Manager to rebuild our <b data-k="1">Sponsored Brands</b> structure before the spring range. You'll run weekly <b data-k="2">search term optimisation</b>, own <b data-k="3">monthly reporting</b> to sales, and manage <b data-k="4">catalogue launches</b> across the US and UK.</p></div>
+    <div class="arrow reveal" aria-hidden="true"><span id="k1" class="fly">Sponsored Brands</span><span id="k2" class="fly">search term optimisation</span><span id="k3" class="fly">monthly reporting</span><span id="k4" class="fly">catalogue launches</span></div>
+    <div class="resume reveal"><h4>YOUR CV, THIS VERSION</h4><div class="rh"><b>Sam Carter</b><span>Amazon Advertising Manager</span></div><p><em>Summary.</em> Six years running Amazon advertising for a home goods brand across the US and UK, including a <mark data-k="1">Sponsored Brands</mark> rebuild, weekly <mark data-k="2">search term optimisation</mark> and <mark data-k="3">monthly reporting</mark> to the sales team.</p><p><em>Experience.</em> Managed two seasonal <mark data-k="4">catalogue launches</mark> of 140 products. Planned campaigns, reviewed search terms every week, reported results monthly.</p><p class="ex" style="padding:10px 0 0">Example. The person and company are fictional.</p></div>
+  </div>
+</div></section>
+
+<section id="get" class="curve">
+  <div class="pin">
+    <div class="wrap"><h2>Everything you need for each role</h2></div>
+    <div class="track" id="track">
+      <div class="tile"><i>01</i><u>ROLE SUMMARY</u><div><h3>What the job is, and why it fits</h3><p>Title, company, location, work type, salary if listed, and the reason it matched your second brain.</p></div></div>
+      <div class="tile"><i>02</i><u>EMPLOYER NOTE</u><div><h3>Who is really hiring</h3><p>What the company does, and whether you are writing to a brand, an agency or a recruiter.</p></div></div>
+      <div class="tile"><i>03</i><u>CONTACT</u><div><h3>A real address, or the employer's form</h3><p>Published or verified, never guessed. If there isn't one, we apply through the employer's own form.</p></div></div>
+      <div class="tile"><i>04</i><u>EMAIL</u><div><h3>Short, specific, written like a candidate</h3><p>Not a sales pitch. No "15-minute call". No filler.</p></div></div>
+      <div class="tile"><i>05</i><u>COVER LETTER</u><div><h3>Under a page, as a PDF</h3><p>Four short paragraphs, using the job's own words only where they are true for you.</p></div></div>
+      <div class="tile"><i>06</i><u>CV</u><div><h3>Rewritten for this job</h3><p>The posting's ATS keywords woven into your summary, skills and bullet points, from your second brain only. A new PDF every time.</p></div></div>
+      <div class="tile"><i>07</i><u>FOLLOW-UPS</u><div><h3>Two at most, sent on time</h3><p>They stop the moment someone replies, and the reply comes to you.</p></div></div>
+      <div class="tile"><i>09</i><u>INTERVIEW PACK</u><div><h3>Before every interview</h3><p>The exact CV and letter that went out, the posting, and a summary of the company and who you're meeting.</p></div></div>
+      <div class="tile"><i>08</i><u>TRACKER</u><div><h3>Always current</h3><p>Found, sent, follow-up due, replied, interview, closed. Pause or block a company any time.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="honest"><div class="wrap">
+  <p class="line">You touch it once: <span class="a">when someone replies.</span></p>
+  <p class="line">Nothing goes out that isn't <span class="a">in your second brain.</span></p>
+  <p class="line">We don't inflate titles, invent results or claim tools you haven't used.</p>
+  <p class="line">Contact emails are published or verified. <span class="a">Never guessed.</span></p>
+  <p class="line">Two follow-ups at most. <span class="a">Then we stop.</span></p>
+  <p class="line">Block any company, <span class="a">pause any time.</span></p>
+  <p class="line">Near you by the kilometre. <span class="a">Remote by the country.</span></p>
+  <p class="line">No guaranteed interviews. <span class="a">Employers decide those.</span></p>
+</div></section>
+
+<section id="track"><div class="wrap">
+  <h2 class="reveal">You see everything. You touch only the replies.</h2>
+  <div class="ledger" id="ledger">
+    <div class="row h"><div>Role</div><div>Company</div><div>Status</div><div>Next step</div></div>
+    <div class="row"><div>Amazon Advertising Manager</div><div>Northfield Home</div><span class="st">Sent last night</span><div>Follow-up on day 4</div></div>
+    <div class="row"><div>Marketplace Manager</div><div>Alder &amp; Finch</div><span class="st">Sent</span><div>Follow-up in 4 days</div></div>
+    <div class="row"><div>E-commerce Manager</div><div>Brightwell Goods</div><span class="st">Replied</span><div>Reply to recruiter</div></div>
+    <div class="row"><div>Growth Marketing Lead</div><div>Harrow &amp; Vale</div><span class="st a">Interview</span><div>Thursday 10:00. Interview pack sent to you</div></div>
+  </div>
+  <p class="fine" style="opacity:1;animation:none">Example. The people and companies are fictional.</p>
+</div></section>
+
+<section id="price" class="curve"><div class="wrap">
+  <p class="eyebrow">The build</p>
+  <h2 class="reveal">Built once. Handed over running.</h2>
+  <p class="lead reveal">We build your second brain and your agent, run it with you for the first week, and hand it over running. Pricing is shared after we read your intake and confirm we can run your field.</p>
+  <div class="pricebox reveal">
+    <div class="inc"><h3>Included</h3><ul><li>Intake call and your second brain, built and approved</li><li>Your agent, configured to your roles, radius, remote countries and blocked companies</li><li>A sending inbox for your search, or your own connected</li><li>Nightly search, employer research and contact finding</li><li>A rewritten CV, email and cover letter for every application</li><li>Sending and two follow-ups, in your name</li><li>A live tracker of every application</li><li>An interview pack for every reply</li><li>First week run together, then handed over</li></ul></div>
+    <div class="buy"><div class="num" style="font-size:2.2rem;line-height:1.1">Pricing on request</div><div class="unit">after we review your intake</div><a class="btn amber" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden style="margin-top:10px">Book a 15-minute call</a><p class="fine" style="opacity:1;animation:none;margin-top:16px">Not for everyone. If your field isn't one we can run yet, we say so before you pay.</p></div>
+  </div>
+</div></section>
+
+<section id="from"><div class="wrap two">
+  <div><h2 class="reveal">Built from a real job search</h2><p class="reveal">Our founder built this agent for his own search after the usual way stopped working. It has run every night since. Your build is the same system, set up around you instead of him.</p></div>
+  <div class="note reveal"><p><b>Who it's for.</b> People who have applied to hundreds of roles and heard nothing. People in a job who want a better one and don't have the evenings to run a search. People who would rather have it built than learn the method.</p><p style="margin-top:12px"><b>What we don't do.</b> Invent experience, guess email addresses, apply to a company you've blocked, or attend interviews as you.</p></div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+  <h2 class="reveal">Ready to stop applying?</h2>
+  <p class="reveal">Tell us what you're looking for. We'll reply within a day and say honestly whether we can build it for you.</p>
+  <div class="ctas" style="justify-content:center"><a class="btn amber reveal" href="apply.html">Tell us about your search</a><a class="btn reveal" data-calendly href="#" hidden style="background:transparent;border-color:rgba(255,255,255,.5);color:#fff">Or book a 15-minute call</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#"><img src="assets/mark.svg" alt="">SearchJob<small>.io</small></a></div>
+    <div><a href="#build">How it works</a> · <a href="#get">What you get</a> · <a href="pricing.html">Pricing</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></div>
+    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></div>
+  </div>
+  <div class="legal"><span data-cfg="legalName"></span>, <span data-cfg="address"></span>. Email <a data-mail href="#"></a>.<br>We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</div>
+</div></footer>
+
+<script>
+(() => {
+  const S = window.SITE || {}, ph = v => (!v || /^\[.*\]$/.test(v)) ? `<span class="ph">${v || '[not set]'}</span>` : v;
+  document.querySelectorAll('[data-cfg]').forEach(el => el.innerHTML = ph(S[el.dataset.cfg]));
+  document.querySelectorAll('a[data-mail]').forEach(a => { const e = S.contactEmail || ''; if (e && !/^\[/.test(e)) { a.href = 'mailto:' + e; a.textContent = e; } else a.innerHTML = ph(e); });
+  document.querySelectorAll('[data-calendly]').forEach(a => { if (S.calendlyUrl) { a.href = S.calendlyUrl; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; } });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // headline words rise; keep the highlighted word intact
+  const h1 = document.getElementById('h1'); let i = 0;
+  h1.innerHTML = h1.innerHTML.trim().split(/\s+(?![^<]*>)/).map(w => `<span class="w"><span style="animation-delay:${.07 * i++ + .1}s">${w}</span></span>`).join(' ');
+
+  // cursor glow
+  const glow = document.getElementById('glow'); let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
+  if (fine && !reduce) { addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; glow.style.opacity = 1; }); (function g() { gx = lerp(gx, tx, .12); gy = lerp(gy, ty, .12); glow.style.transform = `translate(${gx - 260}px,${gy - 260}px)`; requestAnimationFrame(g); })(); }
+
+  // hero sky with depth layers + mouse parallax
+  const cv = document.getElementById('sky'), ctx = cv.getContext('2d'); let W, H, cards = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const mobile = () => innerWidth < 700, N = () => mobile() ? 60 : 140, rnd = (a, b) => a + Math.random() * (b - a);
+  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function seed() { cards = Array.from({ length: N() }, (_, i) => { const z = rnd(.4, 1.2); return { x: mobile() ? rnd(0, 1) : rnd(.56, 1.08), y: mobile() ? (Math.random() < .5 ? rnd(-.05, .16) : rnd(.84, 1.05)) : rnd(-.05, 1.05), z, w: rnd(50, 120) * z, h: rnd(24, 44) * z, vx: rnd(-.05, .05), vy: rnd(-.03, .03), keep: i % 8 === 0, r: rnd(-.14, .14), ph: rnd(0, 6.3) }; }).sort((a, b) => a.z - b.z); }
+  size(); seed(); let wasM = mobile(); addEventListener('resize', () => { size(); if (mobile() !== wasM) { wasM = mobile(); seed(); } });
+  let progress = 0, t = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+  addEventListener('mousemove', e => { tmx = (e.clientX / innerWidth - .5); tmy = (e.clientY / innerHeight - .5); });
+  let heroVisible = true;
+  function draw() {
+    if (!heroVisible) { requestAnimationFrame(draw); return; }
+    t += .006; mx = lerp(mx, tmx, .05); my = lerp(my, tmy, .05); ctx.clearRect(0, 0, W, H);
+    const fade = Math.min(1, progress * 1.6);
+    for (const c of cards) {
+      c.x += c.vx / W * 60 * (1 - fade * .8); c.y += c.vy / H * 60 * (1 - fade * .8);
+      if (mobile()) { if (c.x < -.1) c.x = 1.1; if (c.x > 1.1) c.x = -.1; if (c.y > .16 && c.y < .84) c.y = c.vy > 0 ? .84 : .16; } else { if (c.x < .54) c.x = 1.08; if (c.x > 1.12) c.x = .56; if (c.y < -.1) c.y = 1.1; if (c.y > 1.1) c.y = -.1; }
+      const px = mx * 60 * c.z, py = my * 40 * c.z + progress * 120 * (1.4 - c.z);
+      const x = c.x * W + px, y = c.y * H + Math.sin(t + c.ph) * 5 + py;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(c.r);
+      const a = (c.keep ? .5 + fade * .45 : .32 * (1 - fade)) * (c.z * .8);
+      ctx.globalAlpha = a; ctx.fillStyle = c.keep && fade > .2 ? '#D98E32' : '#17443A';
+      ctx.globalAlpha = a * .25; ctx.fillStyle = '#0C2620'; ctx.beginPath(); ctx.roundRect(-c.w / 2 + 3, -c.h / 2 + 7 * c.z, c.w, c.h, 7); ctx.fill();
+      ctx.globalAlpha = a; ctx.fillStyle = c.keep && fade > .2 ? '#D98E32' : '#17443A'; ctx.beginPath(); ctx.roundRect(-c.w / 2, -c.h / 2, c.w, c.h, 7); ctx.fill();
+      ctx.globalAlpha = a * .9; ctx.fillStyle = c.keep && fade > .2 ? '#1C2321' : '#FAF8F3';
+      ctx.fillRect(-c.w / 2 + 9, -c.h / 2 + 9, c.w * .55, 3 * c.z); ctx.fillRect(-c.w / 2 + 9, -c.h / 2 + 9 + 8 * c.z, c.w * .35, 3 * c.z);
+      ctx.restore();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+
+  // marquee: roles, with the wrong ones crossed out as it scrolls by
+  const roles = ['Amazon Advertising Manager', 'Senior Sales Executive (on-site, Dubai)', 'Marketplace Manager', 'Junior Intern, unpaid', 'E-commerce Manager', 'Our client is looking for', 'Brand Manager', 'Account Manager, Shopify', 'Growth Marketing Lead', 'Same job, posted again', 'PPC Specialist', 'Must be based in Ohio'];
+  const marq = document.getElementById('marq'); const keepIdx = new Set([0, 2, 4, 6, 8, 10]);
+  marq.innerHTML = [...roles, ...roles].map((r, k) => `<span class="${keepIdx.has(k % roles.length) ? 'keep' : 'x'}">${r}</span>`).join('<span style="color:var(--amber)">•</span>');
+  let mq = 0, mf = 0; const xs = [...marq.querySelectorAll('span.x')];
+  function tickMarq() { mq -= .6; const half = marq.scrollWidth / 2; if (-mq > half) mq += half; marq.style.transform = `translate3d(${mq}px,0,0)`; if (++mf % 12 === 0) xs.forEach(s => { const r = s.getBoundingClientRect(); s.classList.toggle('on', r.left < innerWidth * .7); }); if (!reduce) requestAnimationFrame(tickMarq); }
+  if (!reduce) tickMarq();
+
+
+  // radius radar
+  const radar = document.getElementById('radar'), rc = radar.getContext('2d'), rin = document.getElementById('radius'), rlab = document.getElementById('radiusLabel');
+  const pts = Array.from({ length: 70 }, (_, i) => { const a = Math.random() * 6.283, d = Math.pow(Math.random(), .8) * 150; return { a, d, remote: i % 4 === 0, ph: Math.random() * 6.3 }; });
+  let rsz = 0, rtick = 0;
+  function sizeRadar() { const w = radar.clientWidth; radar.width = w * dpr; radar.height = w * dpr; rc.setTransform(dpr, 0, 0, dpr, 0, 0); rsz = w; }
+  sizeRadar(); addEventListener('resize', sizeRadar);
+  function drawRadar() {
+    rtick += .01; const R = +rin.value, c = rsz / 2, scale = (rsz / 2 - 16) / 150; rc.clearRect(0, 0, rsz, rsz);
+    [50, 100, 150].forEach(k => { rc.beginPath(); rc.arc(c, c, k * scale, 0, 6.283); rc.strokeStyle = 'rgba(28,35,33,.08)'; rc.lineWidth = 1; rc.stroke(); });
+    rc.beginPath(); rc.arc(c, c, R * scale, 0, 6.283); rc.fillStyle = 'rgba(23,68,58,.08)'; rc.fill(); rc.strokeStyle = '#17443A'; rc.lineWidth = 1.5; rc.setLineDash([4, 5]); rc.stroke(); rc.setLineDash([]);
+    for (const p of pts) { const x = c + Math.cos(p.a + Math.sin(rtick + p.ph) * .02) * p.d * scale, y = c + Math.sin(p.a) * p.d * scale; const inR = p.d <= R; rc.beginPath(); rc.arc(x, y, p.remote ? 5 : (inR ? 5 : 3.5), 0, 6.283); rc.fillStyle = p.remote ? '#D98E32' : inR ? '#17443A' : '#C9C4B8'; rc.globalAlpha = p.remote || inR ? .95 : .6; rc.fill(); rc.globalAlpha = 1; }
+    rc.beginPath(); rc.arc(c, c, 6, 0, 6.283); rc.fillStyle = '#17443A'; rc.fill(); rc.beginPath(); rc.arc(c, c, 11 + Math.sin(rtick * 3) * 2, 0, 6.283); rc.strokeStyle = 'rgba(23,68,58,.5)'; rc.stroke();
+  }
+  rin.addEventListener('input', () => { rlab.textContent = rin.value + ' km'; });
+  (function rl() { const r = radar.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawRadar(); if (!reduce) requestAnimationFrame(rl); else drawRadar(); })();
+  // cv keywords fly from the posting into the CV as the section scrolls
+  const cvSec = document.getElementById('cv'), ks = [1, 2, 3, 4];
+  function cvScroll() { const r = cvSec.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / (r.height * .6))); ks.forEach((k, i) => { const stage = p * 5 - i; const fly = document.getElementById('k' + k); fly.style.top = (i * 44) + 'px'; fly.classList.toggle('go', stage > .6 && stage <= 1.6); fly.classList.toggle('done', stage > 1.6); document.querySelector(`.resume mark[data-k="${k}"]`).classList.toggle('on', stage > 1.4); document.querySelector(`.post b[data-k="${k}"]`).classList.toggle('off', stage > 1.4); }); }
+
+  // scroll driver
+  const hdr = document.getElementById('hdr'), rail = document.getElementById('rail'), hero = document.getElementById('hero');
+  const steps = [...document.querySelectorAll('.step')], layers = [...document.querySelectorAll('.layer')], card = document.getElementById('card'), fill = document.getElementById('fill'), stepsEl = document.getElementById('steps');
+  const titles = ['Intake', 'Second brain', 'Agent configured', 'Role found and checked', 'CV rewritten', 'Sent in your name', 'Interview pack'];
+  const get = document.getElementById('get'), track = document.getElementById('track');
+  const lines = [...document.querySelectorAll('#honest .line')], rows = [...document.querySelectorAll('#ledger .row:not(.h)')];
+  lines.forEach(l => { l.innerHTML = l.innerHTML.split(/\s+(?![^<]*>)/).map(w => `<span class="wd">${w}</span>`).join(' '); });
+  let approvedOnce = false, trackX = 0, trackT = 0, tiltX = 0, tiltY = 0, tTiltX = 0, tTiltY = 0;
+  if (fine && !reduce) card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); tTiltY = ((e.clientX - r.left) / r.width - .5) * 10; tTiltX = -((e.clientY - r.top) / r.height - .5) * 8; }); card.addEventListener('mouseleave', () => { tTiltX = tTiltY = 0; });
+  function onScroll() {
+    const y = scrollY, docH = document.documentElement.scrollHeight - innerHeight;
+    rail.style.width = (y / docH * 100) + '%'; hdr.classList.toggle('solid', y > 40);
+    progress = Math.min(1, y / (hero.offsetHeight * .6)); heroVisible = y < hero.offsetHeight + 80;
+    let best = 0, bd = 1e9; steps.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = i; } });
+    const buildRect = document.getElementById('build').getBoundingClientRect();
+    const inBuild = buildRect.top < innerHeight * .6 && buildRect.bottom > innerHeight * .4;
+    steps.forEach((s, i) => s.classList.toggle('on', inBuild && i === best));
+    const compact = innerWidth < 900; layers.forEach((l, i) => l.classList.toggle('on', inBuild ? (compact ? i === best : i <= best) : false));
+    if (inBuild) { document.getElementById('cardTitle').textContent = titles[best]; document.getElementById('cardPill').textContent = 'Step ' + (best + 1); }
+    if (inBuild && best === 5 && !approvedOnce) { approvedOnce = true; document.getElementById('approve').classList.add('flash'); }
+    // glowing line fill up to the active step's dot
+    const sr = stepsEl.getBoundingClientRect(), ar = steps[best].getBoundingClientRect();
+    fill.style.height = inBuild ? Math.max(0, ar.top + ar.height / 2 - sr.top) + 'px' : '0px';
+    // horizontal strip target
+    const gr = get.getBoundingClientRect(); const span = get.offsetHeight - innerHeight; const p = Math.min(1, Math.max(0, -gr.top / span));
+    trackT = -p * (track.scrollWidth - innerWidth + 44);
+    lines.forEach(l => { const r = l.getBoundingClientRect(); l.classList.toggle('on', r.top < innerHeight * .62 && r.bottom > innerHeight * .25); });
+    cvScroll();
+  }
+  function sizeGet() { get.style.height = (innerHeight + Math.max(700, track.scrollWidth - innerWidth + 260)) + 'px'; }
+  sizeGet(); addEventListener('resize', sizeGet);
+  let ticking = false; addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; } }, { passive: true }); onScroll();
+  (function anim() { // eased follow for the strip and the card tilt
+    trackX = lerp(trackX, trackT, reduce ? 1 : .1); track.style.transform = `translateX(${trackX}px)`;
+    tiltX = lerp(tiltX, tTiltX, .1); tiltY = lerp(tiltY, tTiltY, .1); card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+    if (!reduce) requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  rows.forEach((r, i) => { r.style.transitionDelay = (i * .12) + 's'; io.observe(r); });
+})();
+</script>
+</body>
+</html>

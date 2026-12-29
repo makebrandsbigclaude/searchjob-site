@@ -1,0 +1,1 @@
+Optional. Only needed if you move off Netlify Forms. Deploy this folder on Railway with a volume at /data and the env vars listed in server.js; copy `site/` next to it and set `formEndpoint: "/apply"` in config.js.
