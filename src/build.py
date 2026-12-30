@@ -43,8 +43,8 @@ FOOT = '''
 </body>
 </html>
 '''
-def page(file, title, desc, body, noindex=False, extra_ld=None, og_type='website'):
-    open(out(file), 'w', encoding='utf-8').write(HEAD.format(title=title, desc=desc, seo=seo.head(file, title, desc, extra_ld, noindex, og_type)) + body + FOOT)
+def page(file, title, desc, body, noindex=False, extra_ld=None, og_type='website', image=None):
+    open(out(file), 'w', encoding='utf-8').write(HEAD.format(title=title, desc=desc, seo=seo.head(file, title, desc, extra_ld, noindex, og_type, image)) + body + FOOT)
 import pages
 for p in pages.PAGES:
     f = p['file'] if isinstance(p, dict) else p[0]
