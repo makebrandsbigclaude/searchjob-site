@@ -1,5 +1,5 @@
 ---
-title: Local radius or remote? How to set the search area for your job hunt
+title: Local radius or remote? Setting your job search area
 slug: job-search-radius-vs-remote
 description: How to define a commute radius for on-site roles and a country list for remote roles, so every application you send is one the employer can actually consider.
 date: 2026-12-30

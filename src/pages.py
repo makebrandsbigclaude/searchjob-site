@@ -1,4 +1,17 @@
 PAGES = []
+import seo, video
+def related(exclude=None, heading='Guides that go with this'):
+    """Related-guides block from the articles folder; keeps every page linked to the blog."""
+    import blog
+    arts = [a for a in blog.load() if a['slug'] != exclude][:3]
+    items = ''.join(f'<li><a href="/blog/{a["slug"]}/">{a["title"]}</a><small>{a["description"]}</small></li>' for a in arts)
+    return f'<section class="quiet"><div class="wrap"><h2>{heading}</h2><ul class="list" style="max-width:72ch">{items}</ul><p style="margin-top:18px"><a href="/blog/">All guides</a> · <a href="/glossary.html">Glossary of job-search terms</a></p></div></section>'
+def with_related(body, **kw):
+    """Put the related-guides block before the closing green CTA when there is one, else at the end."""
+    r = related(**kw)
+    return body.replace('<section class="green">', r + '<section class="green">', 1) if '<section class="green">' in body else body + r
+def crumbs(name, file):
+    return seo.breadcrumb_ld([('Home', ''), (name, file)])
 # ---------------- HOME
 HOME = '''
 <div class="wrap hero">
@@ -69,8 +82,10 @@ PAGES.append(('index.html', 'Stop applying, start choosing between offers', 'App
 
 # ---------------- HOW IT WORKS
 HOW = '''
-<div class="wrap intro"><h1>What we build for you</h1><p>Four parts. You approve your second brain once; after that you only touch the replies.</p></div>
+<div class="wrap intro"><h1>How SearchJob works</h1><p class="inshort"><b>In short:</b> you approve a fact sheet about yourself once. From then on an agent searches every night for roles within your radius and remote roles in countries that can hire you, rewrites your CV for each posting with its ATS keywords, applies in your name and follows up. You step in when a recruiter replies.</p></div>
+''' + video.section('Thirty seconds, start to finish', 'The whole process as it runs each night, from the pile of unanswered applications to the reply in your inbox.', ['Roles near your home, and remote anywhere', 'A CV rewritten for every posting', 'Applied in your name, followed up twice', 'You answer the recruiter, nothing else'], idx='v2', cls='tight') + '''
 <section class="tight"><div class="wrap">
+  <h2>The four parts</h2>
   <ol class="list" style="gap:22px;max-width:72ch">
     <li><b>1. Your second brain</b>From your CV and a short intake, a checked set of facts: roles, results, tools, qualifications, notice period, work rights. You approve it once. Nothing outside it ever goes into an application.</li>
     <li><b>2. Your agent</b>Configured to your target roles, your radius for on-site and hybrid, remote anywhere, blocked companies, daily limits, and the inbox it sends from.</li>
@@ -84,11 +99,14 @@ HOW = '''
 </div></section>
 <section class="green"><div class="wrap"><h2>Ready to start?</h2><p class="lead">Tell us what you're looking for. We'll reply either way.</p><div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a></div></div></section>
 '''
-PAGES.append(('how-it-works.html', 'How our job application service works', 'See how we go from your CV to a second brain, and from there to researched, tailored applications sent on your behalf.', HOW))
+HOW = with_related(HOW)
+HOW_STEPS = [('Your second brain', 'From your CV and a short intake we build a checked set of facts: roles, results, tools, qualifications, notice period, work rights. You approve it once. Nothing outside it ever goes into an application.'), ('Your agent', 'Configured to your target roles, your radius for on-site and hybrid, remote anywhere, blocked companies, daily limits, and the inbox it sends from.'), ('Every night', "It finds new roles, checks who is really hiring and finds a published or verified contact. It rewrites your CV with that posting's ATS keywords, writes the email and cover letter, applies in your name and follows up twice."), ('When someone replies', 'You get an interview pack: what was sent, the posting, and a summary of the company. That is the only part you touch.')]
+PAGES.append(dict(file='how-it-works.html', title='How SearchJob works: an agent that applies for you nightly', desc='From your CV to a second brain, then an agent that finds roles near you and remote, rewrites your CV per posting with ATS keywords and applies in your name.', body=HOW,
+    extra_ld=[seo.howto_ld('How SearchJob runs your job search', 'The four parts of the service, from approving your second brain to replying to recruiters.', HOW_STEPS), video.video_ld('how-it-works.html'), crumbs('How it works', 'how-it-works.html')], speakable=['.inshort']))
 
 # ---------------- WHAT YOU GET
 GET = '''
-<div class="wrap intro"><h1>Everything you need for each role</h1><p>One package per role, sent on your behalf and logged in your tracker.</p></div>
+<div class="wrap intro"><h1>What you get for every role</h1><p class="inshort"><b>In short:</b> for each suitable role you get a role summary, an employer note, a verified contact or the employer's form, a tailored email, a cover letter, a CV rewritten with that posting's keywords, up to two follow-ups, a line in your tracker, and an interview pack when they reply.</p></div>
 <section class="tight"><div class="wrap two">
   <ul class="list">
     <li><b>A role summary</b>Title, company, location, work type, salary if listed, and why it fits.</li>
@@ -127,11 +145,12 @@ GET = '''
 </div></section>
 <section class="green"><div class="wrap"><h2>Want this for your search?</h2><div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a></div></div></section>
 '''
-PAGES.append(('what-you-get.html', "What's included with each application", 'Role summary, employer research, tailored email, cover letter, CV version and tracking.', GET))
+GET = with_related(GET)
+PAGES.append(dict(file='what-you-get.html', title='What you get: CV, letter, follow-ups and tracker per role', desc='Per role: a summary, employer research, a verified contact, a tailored email and cover letter, a CV rewritten with the posting\'s ATS keywords, follow-ups and a tracker.', body=GET, extra_ld=crumbs('What you get', 'what-you-get.html'), speakable=['.inshort']))
 
 # ---------------- PRICING
 PRICING = '''
-<div class="wrap intro"><h1>Pricing</h1><p>Pricing is shared after we read your intake and confirm we can run your field. You'll know the full cost and what's included before you decide. There is no charge to submit.</p></div>
+<div class="wrap intro"><h1>Pricing</h1><p class="inshort"><b>In short:</b> there is no charge to tell us about your search. We read your intake, confirm we can run your field, and only then send the price and what it includes. If we cannot run your field, we say so and nothing is charged.</p></div>
 <section class="tight"><div class="wrap">
   <div id="priceUnconfirmed" class="tile" style="max-width:62ch"><h3>What the build includes</h3><ul class="list"><li>Intake call and your second brain, built and approved</li><li>Your agent, configured to your roles, radius, remote countries and blocked companies</li><li>A sending inbox for your search, or your own connected</li><li>Nightly search, employer research and contact finding</li><li>A rewritten CV, email and cover letter for every application</li><li>Sending and two follow-ups, in your name</li><li>A live tracker of every application</li><li>An interview pack for every reply</li><li>First week run together, then handed over</li></ul><div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn secondary" data-calendly href="#" hidden>Book a 15-minute call</a></div></div>
   <div id="priceGrid" class="grid3" style="display:none;margin-top:0">
@@ -153,7 +172,10 @@ PRICING = '''
 })();
 </script>
 '''
-PAGES.append(('pricing.html', "Pricing and what's included", 'Clear pricing for job research and application writing. No job or interview guarantees.', PRICING))
+PRICING_FAQ = [("When do I pay?", "After we have read your intake and confirmed we can run your field, we send the price and what is included. If you go ahead, you get an invoice and the build starts. If we cannot run your field, nothing is charged."),
+ ("What counts as an application?", "A role we have researched, a CV rewritten for it, an email and cover letter written from your second brain, and all of it sent on your behalf by email to a published or verified contact or through the employer's form. It does not mean answered or interviewed."),
+ ("Is there a charge to apply?", "No. Telling us about your search is free, and pricing is only shared after the intake review.")]
+PAGES.append(dict(file='pricing.html', title='SearchJob pricing: quoted after your intake, free to ask', desc='No charge to tell us about your search. Pricing is shared after we read your intake and confirm we can run your field. No job or interview guarantees.', body=PRICING, extra_ld=[seo.faq_ld(PRICING_FAQ), crumbs('Pricing', 'pricing.html')], speakable=['.inshort']))
 
 # ---------------- FAQ
 FAQ_ITEMS = [
@@ -185,7 +207,7 @@ FAQ = '<div class="wrap intro"><h1>Questions about the service</h1><p>Short answ
   if (S.refundPolicyConfirmed) document.getElementById('faqCancel').innerHTML = 'Yes. Full refund before your second brain is delivered, then a pro-rata refund for unused applications. See the <a href="refunds.html">refund policy</a>.'; })();</script>
 '''
 import seo
-PAGES.append(dict(file='faq.html', title='Questions about our job application service', desc='Answers about approvals, AI use, privacy, supported roles and pricing.', body=FAQ, extra_ld=seo.faq_ld(FAQ_ITEMS)))
+PAGES.append(dict(file='faq.html', title='SearchJob FAQ: guarantees, AI, privacy, countries, refunds', desc='Straight answers: do we apply for you, where we look, do we change your CV, which inbox, which countries, what it costs and what happens when someone replies.', body=with_related(FAQ), extra_ld=[seo.faq_ld(FAQ_ITEMS), crumbs('FAQ', 'faq.html')]))
 
 # ---------------- ABOUT
 ABOUT = '''
@@ -207,10 +229,11 @@ ABOUT = '''
     <li><b>You can reject any role or block any company,</b> including your current employer.</li>
   </ul>
 </div></section>
+<section class="tight"><div class="wrap two"><div><h2>Follow the build</h2><p class="lead">We post what we learn running searches: ATS keywords, radius settings, follow-up timing, and the occasional honest miss. <a href="''' + seo.INSTAGRAM + '''" rel="noopener" target="_blank">@searchjob.io on Instagram</a>.</p></div><div><h2>Read the guides</h2><p class="lead">Longer answers live on the <a href="/blog/">blog</a> and in the <a href="/glossary.html">glossary</a>.</p></div></div></section>
 <section class="green"><div class="wrap"><h2>Want help with your search?</h2><div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a></div></div></section>
 <script>if (!window.SITE.founderNamed) document.getElementById('founderBox').style.display = 'none';</script>
 '''
-PAGES.append(('about.html', 'About the service', 'A job application service built from one person\'s real remote job search. Software and AI do the research and drafting; you approve every word.', ABOUT))
+PAGES.append(dict(file='about.html', title='About SearchJob: built from a real remote job search', desc='A job application service built from one person\'s own remote job search. Software and AI research and draft; every word comes from facts you approved.', body=ABOUT, extra_ld=crumbs('About', 'about.html')))
 
 # ---------------- CONTACT
 CONTACT = '''
@@ -218,7 +241,7 @@ CONTACT = '''
 <section class="tight"><div class="wrap"><div class="notice" style="max-width:62ch">Please don't send passwords, ID documents or bank details by email. We never need them.</div></div></section>
 <script>if (window.SITE.responseTime) document.getElementById('rt').style.display = '';</script>
 '''
-PAGES.append(('contact.html', 'Contact', 'Questions about the build, your data or whether we cover your role.', CONTACT))
+PAGES.append(dict(file='contact.html', title='Contact SearchJob', desc='Questions about the build, your data, or whether we cover your type of role. We reply to every message.', body=CONTACT, extra_ld=crumbs('Contact', 'contact.html')))
 
 # ---------------- THANK YOU
 THANKS = '''
@@ -318,7 +341,7 @@ APPLY = '''
 })();
 </script>
 '''
-PAGES.append(('apply.html', 'Tell us about your search', 'Tell us about your search. No payment to apply. We reply either way.', APPLY))
+PAGES.append(dict(file='apply.html', title='Tell us about your search: SearchJob intake form', desc='Four minutes, no payment. Tell us your roles, radius, remote countries and send your CV. We read it and reply within a day either way.', body=APPLY, extra_ld=crumbs('Tell us about your search', 'apply.html')))
 
 # ---------------- LEGAL (drafts for legal review)
 DRAFT = '<div class="notice" style="margin-bottom:22px;max-width:none">Draft for legal review. This page has not been checked by a lawyer.</div>'
@@ -333,7 +356,7 @@ PRIVACY = '<div class="wrap intro"><h1>Privacy policy</h1><p>How we handle your 
 <h3 style="margin-top:22px">Your rights</h3><p>You can ask for a copy of your data, a correction, or deletion. Email <a data-mail href="#"></a>. We never ask for passwords, ID documents or bank details.</p>
 <h3 style="margin-top:22px">Cookies</h3><p>This site sets no cookies of its own. If we add privacy-friendly analytics, this section will say which.</p>
 </div></section>'''
-PAGES.append(('privacy.html', 'Privacy policy', 'How we handle your information.', PRIVACY))
+PAGES.append(('privacy.html', 'SearchJob privacy policy', 'What we collect through the intake form, why, which providers process it, how long we keep it and your rights.', PRIVACY))
 TERMS = '<div class="wrap intro"><h1>Terms of service</h1><p>The agreement between you and us.</p></div><section class="tight"><div class="wrap" style="max-width:760px">' + DRAFT + '''
 <h3>What an application is</h3><p>A role we have researched, written for you from your second brain and sent on your behalf, with a cover letter and CV version. It does not mean answered, and it does not mean an interview.</p>
 <h3 style="margin-top:22px">Applying on your behalf</h3><p>Once you approve your second brain, we send applications in your name, by email or through employer forms, within daily limits. You can block any company or pause the service at any time. You are responsible for the accuracy of your second brain and for replying to employers.</p>
@@ -344,12 +367,32 @@ TERMS = '<div class="wrap intro"><h1>Terms of service</h1><p>The agreement betwe
 <h3 style="margin-top:22px">Liability</h3><p>Our liability is limited to the fees you paid us for the service. We are not liable for employer decisions, missed opportunities or indirect losses.</p>
 <h3 style="margin-top:22px">Governing law</h3><p>To be confirmed in your agreement before the build starts.</p>
 </div></section>'''
-PAGES.append(('terms.html', 'Terms of service', 'The agreement between you and us.', TERMS))
+PAGES.append(('terms.html', 'SearchJob terms of service', 'What an application is, applying on your behalf, accuracy, no guarantees, acceptable use, fees and liability.', TERMS))
 REFUNDS = '<div class="wrap intro"><h1>Refund policy</h1></div><section class="tight"><div class="wrap" style="max-width:760px">' + DRAFT + '''
 <div id="refUnconfirmed"><h3>Before your second brain is delivered</h3><p>Full refund, no questions.</p><h3 style="margin-top:22px">After your second brain is delivered</h3><p>The build has been done and the fee is used. If the agent is not running within 14 days of your approval of the second brain, for reasons on our side, we refund in full.</p><h3 style="margin-top:22px">How to ask</h3><p>Email <a data-mail href="#"></a>. Refunds go back to the original payment method within 10 working days.</p></div>
 <div id="refConfirmed" style="display:none"><h3>Before your second brain is delivered</h3><p>Full refund, no questions.</p><h3 style="margin-top:22px">After your second brain is delivered</h3><p>A pro-rata refund for applications not yet sent. Applications already sent are charged.</p><h3 style="margin-top:22px">How to ask</h3><p>Email <a data-mail href="#"></a>. Refunds go back to the original payment method within 10 working days.</p></div>
 <script>if (window.SITE.refundPolicyConfirmed) { document.getElementById('refUnconfirmed').style.display = 'none'; document.getElementById('refConfirmed').style.display = ''; }</script>
 </div></section>'''
-PAGES.append(('refunds.html', 'Refund policy', 'Refund and cancellation terms.', REFUNDS))
+PAGES.append(('refunds.html', 'SearchJob refund policy', 'Full refund before your second brain is delivered; the terms after delivery.', REFUNDS))
 NOTFOUND = '<div class="wrap intro"><h1>That page isn\'t here</h1><p>The link may be old or mistyped.</p><div class="ctas"><a class="btn" href="index.html">Go to the homepage</a><a class="btn secondary" href="apply.html">Tell us about your search</a></div></div>'
 PAGES.append(('404.html', 'Page not found', 'Page not found.', NOTFOUND, True))
+
+
+# ---------------- GLOSSARY (AEO: short definitions answer engines can quote)
+TERMS = [
+ ("Applicant tracking system (ATS)", "Software most employers use to collect applications, extract the text of each CV and rank it against the job posting. Recruiters read from the top of that ranking, which is why a CV that uses different words from the posting is rarely opened."),
+ ("ATS keywords", "The specific terms a posting's requirements and responsibilities sections use: tools, methods, certifications, the exact job title. A CV scores higher when it uses the same terms for the skills the candidate genuinely has."),
+ ("Second brain", "SearchJob's name for a checked fact sheet about you: work history, skills, tools, results, qualifications, notice period and work rights. You approve it once; every application is written from it and nothing else."),
+ ("Tailored CV", "A version of your CV whose summary, skills list and leading bullet points are rewritten in the posting's own words, with the facts unchanged. SearchJob produces one per application."),
+ ("Search radius", "The distance from your home inside which you will accept on-site and hybrid roles, set once and applied to every search. Roles outside it are filtered out before anyone spends time on them."),
+ ("Remote country list", "The countries whose employers can legally hire you remotely, as an employee or a contractor, and whose working day overlaps yours enough. Remote searches run only inside this list."),
+ ("Follow-up", "A short message sent after an application to move it back to the top of a recruiter's inbox. SearchJob sends at most two, on a schedule, and stops the moment anyone replies."),
+ ("Interview pack", "What you receive when an employer replies: the exact CV and letter that went out, the posting, a summary of the company and the people you are likely to meet."),
+ ("Tracker", "A live list of every role with its status: found, sent, follow-up due, replied, interview, closed. You can block a company or pause the whole search from it."),
+ ("Done-for-you job application service", "A service that searches, writes and submits job applications on a candidate's behalf, in the candidate's name, usually for a fixed fee. SearchJob is one; the candidate approves the facts and answers the replies."),
+ ("Reverse recruiter", "A person or service that works for the job seeker rather than the employer, finding roles and applying on their behalf. SearchJob automates the searching and writing part and keeps a person in charge of the facts."),
+ ("Match score", "A number SearchJob gives each posting for how closely it fits your second brain and your settings. Roles under the threshold are skipped; the rest are researched and applied to."),
+]
+GLOSSARY = '<div class="wrap intro"><h1>Job-search terms, defined</h1><p class="inshort"><b>In short:</b> the twelve terms you meet on this site and in most conversations about modern job hunting, each in two or three plain sentences.</p></div><section class="tight"><div class="wrap" style="max-width:820px"><dl class="terms">' + ''.join(f'<div id="{seo.slug(t)}"><dt>{t}</dt><dd>{d}</dd></div>' for t, d in TERMS) + '</dl></div></section>' + related(heading='Guides that use these terms')
+PAGES.append(dict(file='glossary.html', title='Job-search glossary: ATS, keywords, radius, follow-ups', desc='Plain definitions of the terms that decide whether an application is read: ATS, ATS keywords, tailored CV, search radius, follow-up, interview pack and more.', body=GLOSSARY,
+    extra_ld=[seo.terms_ld('SearchJob job-search glossary', 'Short definitions of the terms used in modern job searching.', TERMS, 'glossary.html'), crumbs('Glossary', 'glossary.html')], speakable=['.inshort']))

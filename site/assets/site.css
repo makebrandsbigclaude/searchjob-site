@@ -1,3 +1,4 @@
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{--green:#17443A;--green-ink:#0F2E27;--green-soft:#E4EFE9;--cream:#FAF8F3;--ink:#1C2321;--ink-2:#3E4845;--muted:#6B7572;--line:#DCD8CE;--amber:#D98E32;--amber-ink:#8A5415;--white:#FFFFFF;--radius:14px;--max:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -138,3 +139,13 @@ footer .legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);
 .post{max-width:760px;padding-top:56px;padding-bottom:56px}.post h1{font-size:clamp(2rem,4.6vw,3.2rem);margin:6px 0 22px}.post h2{font-size:1.6rem;margin:38px 0 12px}.post h3{font-size:1.2rem;margin:26px 0 8px}.post p,.post li{font-size:1.08rem;line-height:1.65;color:var(--ink-2)}.post p{margin:0 0 16px}.post ul,.post ol{padding-left:22px;margin:0 0 16px}.post li{margin:0 0 6px}.post table{border-collapse:collapse;width:100%;margin:12px 0 22px;font-size:.98rem}.post th,.post td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.post th{background:var(--green-soft)}.post .date,.blog .date{font-size:.9rem;color:var(--muted);margin:0 0 6px}.post details{border-top:1px solid var(--line);padding:12px 0}.post summary{font-weight:600;cursor:pointer}.post .a{padding-top:8px}.cta-box{margin-top:44px;padding:28px;border-radius:18px;background:var(--green);color:#fff}.cta-box h3{margin:0 0 8px;font-size:1.4rem}.cta-box p{color:#fff;opacity:.9}.cta-box .btn{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .blog .tile h2{font-size:1.25rem;line-height:1.25;margin:0 0 8px}.blog .tile h2 a{text-decoration:none}.blog .tile h2 a:hover{text-decoration:underline}
 .post .cover{width:100%;height:auto;border-radius:16px;margin:0 0 28px;display:block}.blog .tile{padding:0;overflow:hidden}.blog .tile .cover{width:100%;height:auto;display:block}.blog .tile .date,.blog .tile h2,.blog .tile p{margin-left:20px;margin-right:20px}.blog .tile .date{margin-top:16px}.blog .tile>p:last-child{margin-bottom:20px}
+/* in-short answers, glossary, related guides */
+.inshort{max-width:72ch;font-size:1.1rem;line-height:1.6;background:var(--white);border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 12px 12px 0;margin-top:16px}
+.terms{display:grid;gap:18px;margin-top:10px}.terms div{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}.terms dt{font-family:Fraunces,Georgia,serif;font-size:1.3rem;font-weight:500;margin-bottom:6px;color:var(--green)}.terms dd{margin:0;line-height:1.55}
+.list li small{color:var(--muted)}
+.social{display:flex;gap:16px;align-items:center;margin-top:14px}.social a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--green)}.social svg{width:20px;height:20px}
+.post .related{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}.post .related li{padding-left:22px;position:relative}.post .related li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+/* tap targets: 44px minimum on nav, footer and social links */
+footer li a,footer .social a{display:inline-block;padding:10px 0}
+.links a{padding:10px 2px}
+@media (max-width:820px){footer li a{padding:12px 0}}
