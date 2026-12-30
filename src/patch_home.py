@@ -15,13 +15,13 @@ h = re.sub(r'<title>.*?</title>\n<meta name="description" content="[^"]*">\n<met
   f'<title>{TITLE}</title>\n<meta name="description" content="{DESC}">\n' + seo.head('index.html', TITLE, DESC, seo.faq_ld(HOME_FAQ)), h, count=1, flags=re.S)
 h = h.replace('<script src="config.js"></script>', '<script src="/config.js"></script>').replace('src="assets/mark.svg"', 'src="/assets/mark.svg"')
 # preloader css + markup + js
-h = h.replace('</style>\n</head>', '''#boot{position:fixed;inset:0;z-index:200;background:var(--green);display:grid;place-items:center;transition:opacity .5s var(--ease),visibility .5s}#boot.off{opacity:0;visibility:hidden}#boot svg{width:min(32vw,150px);height:auto}#boot .t{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:#FAF8F3;font-family:Fraunces,Georgia,serif;font-size:1.25rem;opacity:0;animation:bootT .6s 1.3s var(--ease) forwards}@keyframes bootT{to{opacity:.9}}
+h = h.replace('</style>\n</head>', '''#boot{position:fixed;inset:0;z-index:200;background:var(--green);display:grid;place-items:center;transition:opacity .5s var(--ease),visibility .5s}#boot.off{opacity:0;visibility:hidden}#boot svg{width:min(32vw,150px);height:auto}#boot .t{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:#FAF8F3;font-family:Fraunces,Georgia,serif;font-size:1.25rem;opacity:0;animation:bootT .6s .4s var(--ease) forwards}@keyframes bootT{to{opacity:.9}}
 @media (prefers-reduced-motion:reduce){#boot{display:none}}
 </style>
 </head>''', 1)
-boot = '<div id="boot" aria-hidden="true">' + open('assets/mark-anim.svg').read().replace('<svg ', '<svg ', 1) + '<p class="t">Starting your search engine.</p></div>\n'
+boot = '<div id="boot" aria-hidden="true">' + open('assets/mark-anim.svg').read().replace('<svg ', '<svg ', 1) + '<p class="t">Searching roles near you and remote.</p></div>\n'
 h = h.replace('<body>\n', '<body>\n' + boot, 1)
-h = h.replace('<script>', '''<script>(function(){var b=document.getElementById('boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('sjboot')==='1';}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();return;}var off=function(){b.classList.add('off');try{sessionStorage.setItem('sjboot','1');}catch(e){}setTimeout(function(){b.remove();},600);};setTimeout(off,2100);})();</script>
+h = h.replace('<script>', '''<script>(function(){var b=document.getElementById('boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('sjboot')==='1';}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();return;}var off=function(){b.classList.add('off');try{sessionStorage.setItem('sjboot','1');}catch(e){}setTimeout(function(){b.remove();},600);};var t=b.querySelector(".t");setTimeout(function(){t.textContent="Found. Writing your application.";},3300);setTimeout(off,5000);})();</script>
 <script>''', 1)
 # hero copy: shorter paragraph, two CTAs, free-to-ask line
 h = h.replace('<p class="sub">We build you a second brain and an agent that runs on it. Every night it finds the roles near your home and remote anywhere, rewrites your CV for each one with the keywords it is scanned for, applies in your name and follows up. You touch it once: when a recruiter replies. Expect multiple offers from multiple companies once it is running.</p>',
