@@ -38,5 +38,7 @@ h = h.replace('<section id="cta">', f'''<section id="faq"><div class="wrap two">
 </div></section>
 <section id="cta">''', 1)
 h = h.replace('</style>\n#boot', '#faq{padding:clamp(60px,9vw,120px) 0}#faq .faqs details{border-top:1px solid var(--line);padding:16px 0}#faq .faqs details:last-child{border-bottom:1px solid var(--line)}#faq summary{font-family:Fraunces,Georgia,serif;font-size:1.3rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}#faq summary::after{content:"+";color:var(--amber);font-size:1.4rem}#faq details[open] summary::after{content:"–"}#faq .a{padding-top:10px;color:var(--ink-2);max-width:60ch}\n#boot', 1)
-open('index.html', 'w', encoding='utf-8').write(h)
+import os
+op = os.path.join(os.getenv('OUT', '.'), 'index.html')
+open(op, 'w', encoding='utf-8').write(h)
 print('home patched', 'boot' in h, h.count('ld+json'))

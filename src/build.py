@@ -1,5 +1,8 @@
 # Assembles pages from parts so header/footer stay identical. Run: python3 build.py
 import os, seo, json
+OUT = os.getenv('OUT', '.')  # where built files go (repo: OUT=../site)
+def out(f):
+    p = os.path.join(OUT, f); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); return p
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,9 +44,12 @@ FOOT = '''
 </html>
 '''
 def page(file, title, desc, body, noindex=False, extra_ld=None, og_type='website'):
-    open(file, 'w').write(HEAD.format(title=title, desc=desc, seo=seo.head(file, title, desc, extra_ld, noindex, og_type)) + body + FOOT)
+    open(out(file), 'w', encoding='utf-8').write(HEAD.format(title=title, desc=desc, seo=seo.head(file, title, desc, extra_ld, noindex, og_type)) + body + FOOT)
 import pages
 for p in pages.PAGES:
+    f = p['file'] if isinstance(p, dict) else p[0]
+    if f == 'index.html' and os.path.exists('scroll.html'): continue  # scroll homepage is patched below
+    if f == 'index.html': continue
     if isinstance(p, dict): page(**p)
     else: page(*p)
 import blog, datetime
@@ -51,8 +57,10 @@ arts = blog.build(page)
 # sitemap, robots, llms.txt, manifest
 today = datetime.date.today().isoformat()
 urls = [('', '1.0', 'weekly')] + [(f, '0.8', 'monthly') for f in ['how-it-works.html','what-you-get.html','pricing.html','faq.html','about.html','apply.html','contact.html']] + [(f, '0.3', 'yearly') for f in ['privacy.html','terms.html','refunds.html']] + [('blog/', '0.8', 'weekly')] + [(f"blog/{a['slug']}/", '0.7', 'monthly') for a in arts]
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{seo.DOMAIN}/{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,p,c in urls) + '</urlset>\n')
-open('robots.txt','w').write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {seo.DOMAIN}/sitemap.xml\n")
-open('llms.txt','w').write("# SearchJob\n\n> SearchJob (searchjob.io) is a done-for-you job application service. The customer approves a checked fact base about themselves (a \"second brain\"); an agent then searches every night for roles within a set radius of their home and remote roles in countries that can hire them, rewrites their CV for each posting using the posting's applicant-tracking-system keywords, applies in the customer's name, follows up, and delivers an interview pack when an employer replies. SearchJob is not an employer or a recruitment agency and does not guarantee interviews or offers. Pricing is shared after an intake review.\n\n## Key pages\n\n" + ''.join(f"- [{t}]({seo.DOMAIN}/{u}): {d}\n" for u,t,d in [('', 'Home', 'What the service does and who it is for'), ('how-it-works.html','How it works','The seven-step process from intake to handover'), ('what-you-get.html','What you get','Deliverables included in the service'), ('faq.html','FAQ','Answers on guarantees, AI use, privacy, inboxes, countries and refunds'), ('apply.html','Tell us about your search','Intake form'), ('about.html','About','Why the service exists')]) + "\n## Guides\n\n" + ''.join(f"- [{a['title']}]({seo.DOMAIN}/blog/{a['slug']}/): {a['description']}\n" for a in arts) + "\n## Policies\n\n- [Privacy](" + seo.DOMAIN + "/privacy.html)\n- [Terms](" + seo.DOMAIN + "/terms.html)\n- [Refunds](" + seo.DOMAIN + "/refunds.html)\n")
-open('site.webmanifest','w').write(json.dumps({"name":"SearchJob","short_name":"SearchJob","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#17443A","background_color":"#FAF8F3","display":"browser","start_url":"/"}))
+open(out('sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{seo.DOMAIN}/{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,p,c in urls) + '</urlset>\n')
+open(out('robots.txt'),'w').write(f"User-agent: *\nAllow: /\nDisallow: /thank-you.html\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {seo.DOMAIN}/sitemap.xml\n")
+open(out('llms.txt'),'w').write("# SearchJob\n\n> SearchJob (searchjob.io) is a done-for-you job application service. The customer approves a checked fact base about themselves (a \"second brain\"); an agent then searches every night for roles within a set radius of their home and remote roles in countries that can hire them, rewrites their CV for each posting using the posting's applicant-tracking-system keywords, applies in the customer's name, follows up, and delivers an interview pack when an employer replies. SearchJob is not an employer or a recruitment agency and does not guarantee interviews or offers. Pricing is shared after an intake review.\n\n## Key pages\n\n" + ''.join(f"- [{t}]({seo.DOMAIN}/{u}): {d}\n" for u,t,d in [('', 'Home', 'What the service does and who it is for'), ('how-it-works.html','How it works','The seven-step process from intake to handover'), ('what-you-get.html','What you get','Deliverables included in the service'), ('faq.html','FAQ','Answers on guarantees, AI use, privacy, inboxes, countries and refunds'), ('apply.html','Tell us about your search','Intake form'), ('about.html','About','Why the service exists')]) + "\n## Guides\n\n" + ''.join(f"- [{a['title']}]({seo.DOMAIN}/blog/{a['slug']}/): {a['description']}\n" for a in arts) + "\n## Policies\n\n- [Privacy](" + seo.DOMAIN + "/privacy.html)\n- [Terms](" + seo.DOMAIN + "/terms.html)\n- [Refunds](" + seo.DOMAIN + "/refunds.html)\n")
+open(out('site.webmanifest'),'w').write(json.dumps({"name":"SearchJob","short_name":"SearchJob","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#17443A","background_color":"#FAF8F3","display":"browser","start_url":"/"}))
 print('built', len(pages.PAGES), 'pages +', len(arts), 'articles')
+if os.path.exists('scroll.html'):
+    import patch_home

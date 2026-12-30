@@ -17,12 +17,10 @@ def article_ld(a):
             "author":{"@type":"Organization","name":"SearchJob","url":seo.DOMAIN+"/"},"publisher":{"@id":seo.DOMAIN+"/#org"},"mainEntityOfPage":url,"image":seo.DOMAIN+"/assets/og.png","wordCount":a['words']}
 def build(page):
     arts = load()
-    os.makedirs('blog', exist_ok=True)
     cards = ''.join(f'<article class="tile"><p class="date">{datetime.date.fromisoformat(str(a["date"])).strftime("%d %b %Y")} · {max(1, a["words"]//220)} min read</p><h2><a href="/blog/{a["slug"]}/">{a["title"]}</a></h2><p>{a["description"]}</p></article>' for a in arts)
     page('blog/index.html', 'Job search guides from SearchJob', 'Practical guides on ATS keywords, search radius, follow-up and running a job search that gets replies.',
          f'<div class="wrap intro"><h1>Job search guides</h1><p>What we have learned running automated job searches, written so you can use it with or without us.</p></div><section class="tight"><div class="wrap"><div class="grid3 blog">{cards}</div></div></section>')
     for a in arts:
-        os.makedirs(f"blog/{a['slug']}", exist_ok=True)
         faq = a.get('faq') or []
         faq_html = ''.join(f'<details><summary>{q["q"]}</summary><div class="a">{q["a"]}</div></details>' for q in faq)
         ld = [article_ld(a)] + ([seo.faq_ld([(q['q'], q['a']) for q in faq])] if faq else [])
