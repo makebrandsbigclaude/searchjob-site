@@ -75,7 +75,7 @@
     var userStarted=false;
     function start(withSound){
       if(withSound){v.muted=false;v.currentTime=0;ph.classList.add('playing-sound');userStarted=true;}
-      var p=v.play();if(p&&p.catch)p.catch(function(){ph.classList.remove('started');});
+      var p=v.play();if(p&&p.catch)p.catch(function(){ if(withSound){ v.muted=true; ph.classList.remove('playing-sound'); userStarted=false; var q=v.play(); if(q&&q.catch) q.catch(function(){ ph.classList.remove('started'); }); } else { ph.classList.remove('started'); } });
       ph.classList.add('started');
     }
     play.addEventListener('click',function(){start(true);});
