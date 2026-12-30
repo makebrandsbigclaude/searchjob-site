@@ -48,10 +48,14 @@ header.solid{background:rgba(250,248,243,.86);backdrop-filter:blur(12px);box-sha
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:not(.btn):hover::after{transform:scaleX(1)}
 .links a.btn{color:#fff;padding:12px 22px}
-.burger{display:none}.mlinks{display:none}.sub .short{display:none}
+.burger{display:none}.mlinks{display:none}.sub .short{display:none}.hintswipe{display:none;color:var(--muted);font-size:.9rem;margin-top:-18px}
 @media (max-width:860px){.links a:not(.btn){display:none}.links a.btn{white-space:nowrap;padding:10px 12px;font-size:.8rem}.brand{font-size:1.15rem}.brand img{width:30px;height:30px}.brand small{display:none}.nav{gap:8px}
 .burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;background:none;border:1px solid var(--line);border-radius:12px;color:var(--green);cursor:pointer;padding:0}
 .mlinks{position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 16px 40px rgba(28,35,33,.12);padding:12px clamp(18px,4vw,36px) 16px;flex-direction:column;gap:2px;z-index:60}.mlinks:not([hidden]){display:flex}.mlinks a{text-decoration:none;color:var(--ink);font-weight:500;font-size:1.05rem;padding:10px 0;border-bottom:1px solid var(--line)}.mlinks a:last-child{border-bottom:0}}
+@media (max-width:760px){
+#build .sticky{position:static;order:1;padding:0 0 18px}#build .card{transform:none!important}#build .layer{opacity:1;transform:none;max-height:none;padding-top:14px;padding-bottom:14px}#build .step{min-height:auto;opacity:1;padding:14px 0}#build .steps{padding:4px 0 10px 36px}
+#get .pin{position:static;height:auto;display:block;padding:clamp(60px,10vh,100px) 0 40px}#get .pin>.wrap{margin-bottom:18px}#get .track{transform:none!important;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px clamp(18px,4vw,44px) 22px;gap:14px;scrollbar-width:none}#get .track::-webkit-scrollbar{display:none}#get .tile{flex:0 0 82vw;scroll-snap-align:start}#get .hintswipe{display:block}
+}
 @media (max-width:520px){.sub .long{display:none}.sub .short{display:inline}#hero{padding-top:0;min-height:auto}#hero .wrap{padding-top:96px;padding-bottom:44px}#hero h1{font-size:2.7rem}.kicker{margin-bottom:14px}.sub{margin-top:16px;font-size:1.05rem;line-height:1.5}.ctas{margin-top:18px;gap:10px}.ctas .btn{padding:13px 20px}.fine{margin-top:12px;font-size:.85rem}}
 /* hero */
 #hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;perspective:1200px}
@@ -307,7 +311,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   <div class="wrap">
     <p class="eyebrow">A job-search agent, built for you</p>
     <h1 id="h1">Stop applying. Start <span class="hl">choosing</span> between offers.</h1>
-    <p class="sub"><span class="long">We build your second brain and an agent that runs on it. Every night it finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords, and applies in your name. You reply to the interest. Expect multiple offers from multiple companies once it is running.</span><span class="short">An agent that finds roles near you and remote, rewrites your CV for every posting, and applies in your name every night. You answer the replies. Expect multiple offers from multiple companies once it is running.</span></p>
+    <p class="sub"><span class="long">We build your second brain and an agent that runs on it. Every night it finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords, and applies in your name. You reply to the interest. Expect multiple offers from multiple companies once it is running.</span><span class="short">An agent that finds roles near you and remote, rewrites your CV for every posting, and applies in your name every night. You answer the replies.</span></p>
     <div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden>Book a 15-minute call</a><a class="btn ghost nocal" href="#build">See what we build</a></div>
     <p class="fine">Asking costs nothing. We read your intake, tell you honestly whether we can run your field, and only then talk about price.</p>
   </div>
@@ -396,7 +400,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
 
 <section id="get" class="curve">
   <div class="pin">
-    <div class="wrap"><h2>Everything you need for each role</h2></div>
+    <div class="wrap"><h2>Everything you need for each role</h2><p class="hintswipe">Swipe to see all nine</p></div>
     <div class="track" id="track">
       <div class="tile"><i>01</i><u>ROLE SUMMARY</u><div><h3>What the job is, and why it fits</h3><p>Title, company, location, work type, salary if listed, and the reason it matched your second brain.</p></div></div>
       <div class="tile"><i>02</i><u>EMPLOYER NOTE</u><div><h3>Who is really hiring</h3><p>What the company does, and whether you are writing to a brand, an agency or a recruiter.</p></div></div>
@@ -469,7 +473,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   <div class="legal"><span data-legal></span>Contact: <a data-mail href="#"></a>.<br>We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</div>
 </div></footer>
 
-<script>(function(){var b=document.getElementById('boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('sjboot')==='1';}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();return;}var off=function(){b.classList.add('off');try{sessionStorage.setItem('sjboot','1');}catch(e){}setTimeout(function(){b.remove();},600);};var t=b.querySelector(".t");setTimeout(function(){t.textContent="Found. Writing your application.";},1900);setTimeout(off,3400);})();</script>
+<script>(function(){var b=document.getElementById('boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('sjboot')==='1';}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width: 760px)').matches||matchMedia('(pointer: coarse)').matches){b.remove();return;}var off=function(){b.classList.add('off');try{sessionStorage.setItem('sjboot','1');}catch(e){}setTimeout(function(){b.remove();},600);};var t=b.querySelector(".t");setTimeout(function(){t.textContent="Found. Writing your application.";},1900);setTimeout(off,3400);})();</script>
 <script>
 (() => {
   const S = window.SITE || {}, ph = v => (!v || /^\[.*\]$/.test(v)) ? '' : v;
@@ -555,7 +559,8 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   const lines = [...document.querySelectorAll('#honest .line')], rows = [...document.querySelectorAll('#ledger .row:not(.h)')];
   lines.forEach(l => { l.innerHTML = l.innerHTML.split(/\s+(?![^<]*>)/).map(w => `<span class="wd">${w}</span>`).join(' '); });
   let approvedOnce = false, trackX = 0, trackT = 0, tiltX = 0, tiltY = 0, tTiltX = 0, tTiltY = 0;
-  const coarse = matchMedia('(pointer: coarse)').matches; // phones: the strip follows the finger directly, no eased lag
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const phone = () => matchMedia('(max-width:760px)').matches; // phones: the strip follows the finger directly, no eased lag
   const mb = document.querySelector('.burger'), ml = document.getElementById('mlinks');
   if (mb && ml) { mb.addEventListener('click', () => { const open = ml.hasAttribute('hidden'); if (open) ml.removeAttribute('hidden'); else ml.setAttribute('hidden', ''); mb.setAttribute('aria-expanded', String(open)); }); ml.addEventListener('click', e => { if (e.target.tagName === 'A') { ml.setAttribute('hidden', ''); mb.setAttribute('aria-expanded', 'false'); } }); }
   if (fine && !reduce) card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); tTiltY = ((e.clientX - r.left) / r.width - .5) * 10; tTiltX = -((e.clientY - r.top) / r.height - .5) * 8; }); card.addEventListener('mouseleave', () => { tTiltX = tTiltY = 0; });
@@ -567,8 +572,9 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
     const buildRect = document.getElementById('build').getBoundingClientRect();
     const inBuild = buildRect.top < innerHeight * .6 && buildRect.bottom > innerHeight * .4;
     steps.forEach((s, i) => s.classList.toggle('on', inBuild && i === best));
-    const compact = innerWidth < 900; layers.forEach((l, i) => l.classList.toggle('on', inBuild ? (compact ? i === best : i <= best) : false));
-    if (inBuild) { document.getElementById('cardTitle').textContent = titles[best]; document.getElementById('cardPill').textContent = '0' + (best + 1); }
+    const compact = innerWidth < 900; layers.forEach((l, i) => l.classList.toggle('on', phone() ? true : (inBuild ? (compact ? i === best : i <= best) : false)));
+    if (phone()) { document.getElementById('cardTitle').textContent = 'Your build, all four parts'; document.getElementById('cardPill').textContent = '01–04'; }
+    else if (inBuild) { document.getElementById('cardTitle').textContent = titles[best]; document.getElementById('cardPill').textContent = '0' + (best + 1); }
     
     // glowing line fill up to the active step's dot
     const sr = stepsEl.getBoundingClientRect(), ar = steps[best].getBoundingClientRect();
@@ -579,11 +585,11 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
     lines.forEach(l => { const r = l.getBoundingClientRect(); l.classList.toggle('on', r.top < innerHeight * .62 && r.bottom > innerHeight * .25); });
     cvScroll();
   }
-  function sizeGet() { get.style.height = (innerHeight + Math.max(700, track.scrollWidth - innerWidth + 260)) + 'px'; }
+  function sizeGet() { if (phone()) { get.style.height = ''; return; } get.style.height = (innerHeight + Math.max(700, track.scrollWidth - innerWidth + 260)) + 'px'; }
   sizeGet(); addEventListener('resize', sizeGet);
   let ticking = false; addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; } }, { passive: true }); onScroll();
   (function anim() { // eased follow for the strip and the card tilt
-    trackX = lerp(trackX, trackT, (reduce || coarse) ? 1 : .1); track.style.transform = `translateX(${trackX}px)`;
+    if (!phone()) { trackX = lerp(trackX, trackT, (reduce || coarse) ? 1 : .1); track.style.transform = `translateX(${trackX}px)`; }
     tiltX = lerp(tiltX, tTiltX, .1); tiltY = lerp(tiltY, tTiltY, .1); card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
     if (!reduce) requestAnimationFrame(anim);
   })();
