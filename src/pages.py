@@ -184,7 +184,8 @@ FAQ = '<div class="wrap intro"><h1>Questions about the service</h1><p>Short answ
   el.textContent = S.acceptAllCountries ? (list.length ? `Anywhere. Most of our customers are in ${list.join(', ')}.` : 'Anywhere.') : (list.length ? `${list.join(', ')}.` : ''); if (!el.textContent) el.innerHTML = 'Anywhere.';
   if (S.refundPolicyConfirmed) document.getElementById('faqCancel').innerHTML = 'Yes. Full refund before your second brain is delivered, then a pro-rata refund for unused applications. See the <a href="refunds.html">refund policy</a>.'; })();</script>
 '''
-PAGES.append(('faq.html', 'Questions about our job application service', 'Answers about approvals, AI use, privacy, supported roles and pricing.', FAQ))
+import seo
+PAGES.append(dict(file='faq.html', title='Questions about our job application service', desc='Answers about approvals, AI use, privacy, supported roles and pricing.', body=FAQ, extra_ld=seo.faq_ld(FAQ_ITEMS)))
 
 # ---------------- ABOUT
 ABOUT = '''

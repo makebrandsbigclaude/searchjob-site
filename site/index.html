@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SearchJob: stop applying, start choosing between offers</title>
-<meta name="description" content="Build your second brain once. We find roles near you and remote anywhere, rewrite your CV for each, and apply in your name every night. Expect multiple offers from multiple companies.">
-<meta property="og:title" content="SearchJob: stop applying, start choosing between offers"><meta property="og:description" content="You build your second brain once. We find the roles, research the employer, write the application and send it for you."><meta property="og:type" content="website">
-<link rel="icon" href="assets/mark.svg">
+<title>SearchJob: a job-search agent that applies for you every night</title>
+<meta name="description" content="We build your second brain, then an agent finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords and applies in your name. You reply to the interest.">
+<link rel="canonical" href="https://searchjob.io/">
+<meta property="og:title" content="SearchJob: a job-search agent that applies for you every night"><meta property="og:description" content="We build your second brain, then an agent finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords and applies in your name. You reply to the interest."><meta property="og:type" content="website"><meta property="og:url" content="https://searchjob.io/"><meta property="og:site_name" content="SearchJob"><meta property="og:image" content="https://searchjob.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SearchJob: a job-search agent that applies for you every night"><meta name="twitter:description" content="We build your second brain, then an agent finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords and applies in your name. You reply to the interest."><meta name="twitter:image" content="https://searchjob.io/assets/og.png">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#17443A">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://searchjob.io/#org", "name": "SearchJob", "url": "https://searchjob.io/", "logo": "https://searchjob.io/assets/icon-512.png", "description": "A done-for-you job application service. We build your second brain, then an agent finds roles near you and remote anywhere, rewrites your CV for each with its ATS keywords and applies in your name every night.", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://searchjob.io/contact.html"}}, {"@type": "WebSite", "@id": "https://searchjob.io/#site", "url": "https://searchjob.io/", "name": "SearchJob", "publisher": {"@id": "https://searchjob.io/#org"}}, {"@type": "Service", "@id": "https://searchjob.io/#service", "name": "Automated job application service", "serviceType": "Job application service", "provider": {"@id": "https://searchjob.io/#org"}, "areaServed": "Worldwide", "description": "Nightly job search within a radius of your home plus remote roles anywhere, a CV rewritten for every posting with its applicant-tracking-system keywords, applications sent in your name with follow-ups, and an interview pack for every reply.", "offers": {"@type": "Offer", "availability": "https://schema.org/LimitedAvailability", "url": "https://searchjob.io/apply.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you really apply for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once you approve your second brain, the agent finds roles every night, writes each application from your facts and sends it in your name, by email or through the employer's form. You see everything in your tracker."}}, {"@type": "Question", "name": "Where do you look for roles?", "acceptedAnswer": {"@type": "Answer", "text": "Within the commute radius you set around your home for on-site and hybrid roles, and in any country that can hire you for remote roles. Anything outside both is filtered out."}}, {"@type": "Question", "name": "Do you change my CV?", "acceptedAnswer": {"@type": "Answer", "text": "For every job. We take the terms the employer's applicant tracking system scans for out of the posting and rewrite your summary, skills and bullet points around the ones that are true for you."}}, {"@type": "Question", "name": "Do you guarantee a job?", "acceptedAnswer": {"@type": "Answer", "text": "No. Employers decide. We guarantee the work: every suitable role, every night, researched, written for and applied to in your name, with follow-ups."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pricing is shared after we read your intake and confirm we can run your field, so you know the full cost before you decide. Asking costs nothing."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<script src="/config.js"></script>
 <style>
 :root{--green:#17443A;--green-deep:#0C2620;--green-soft:#DCEBE3;--cream:#FAF8F3;--ink:#1C2321;--ink-2:#3E4845;--muted:#6B7572;--line:#DCD8CE;--amber:#D98E32;--amber-soft:#F6DDB8;--amber-ink:#8A5415;--white:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -222,15 +226,19 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
 .ph{background:#FFF6E8;border:1.5px dashed var(--amber);color:var(--amber-ink);padding:1px 7px;border-radius:6px;font-weight:600}
 @media (max-width:860px){#from .two{grid-template-columns:1fr}#from .note{transform:none}#glow{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w span{transform:none}h1 .hl::after{transform:none}.sub,.ctas,.fine{opacity:1}.reveal,.row{opacity:1;transform:none}.step{opacity:1}#honest .line .wd{opacity:1;transform:none}.layer{opacity:1;max-height:none;padding:14px 20px}.marq .inner{transform:none}}
+#boot{position:fixed;inset:0;z-index:200;background:var(--green);display:grid;place-items:center;transition:opacity .5s var(--ease),visibility .5s}#boot.off{opacity:0;visibility:hidden}#boot svg{width:min(32vw,150px);height:auto}#boot .t{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:#FAF8F3;font-family:Fraunces,Georgia,serif;font-size:1.25rem;opacity:0;animation:bootT .6s 1.3s var(--ease) forwards}@keyframes bootT{to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){#boot{display:none}}
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="SearchJob loading"><style>@keyframes sjspin{to{transform:rotate(360deg)}}@keyframes sjdraw{to{stroke-dashoffset:0}}@keyframes sjpop{to{transform:scale(1);opacity:1}}.sjr{transform-origin:80px 80px;animation:sjspin 6s linear infinite}.sjs{stroke-dasharray:300;stroke-dashoffset:300;animation:sjdraw 1s .15s cubic-bezier(.2,.7,.2,1) forwards}.sjj{stroke-dasharray:220;stroke-dashoffset:220;animation:sjdraw .8s .8s cubic-bezier(.2,.7,.2,1) forwards}.sjd{transform-origin:118px 38px;transform:scale(.4);opacity:0;animation:sjpop .4s 1.45s cubic-bezier(.2,.7,.2,1) forwards}</style><rect x="8" y="8" width="144" height="144" rx="34" fill="#17443A"/><circle class="sjr" cx="80" cy="80" r="58" fill="none" stroke="#D98E32" stroke-width="3" stroke-dasharray="14 10" opacity=".55"/><path class="sjs" d="M96 46c0-8-7-12-17-12H60c-10 0-17 5-17 12s6 10 16 12l20 4c10 2 17 7 17 15s-8 13-18 13H58c-10 0-18-5-18-13" fill="none" stroke="#FAF8F3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="sjj" d="M118 38v56c0 16-9 26-24 26-9 0-16-4-20-10" fill="none" stroke="#D98E32" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle class="sjd" cx="118" cy="38" r="9" fill="#D98E32"/></svg>
+<p class="t">Starting your search engine.</p></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
 <div id="rail" aria-hidden="true"></div>
 <header id="hdr"><div class="wrap nav">
-  <a class="brand" href="#"><img src="assets/mark.svg" alt="">SearchJob<small>.io</small></a>
-  <nav class="links" aria-label="Main"><a href="#build">What we build</a><a href="#get">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a class="btn" href="apply.html">Tell us about your search</a></nav>
+  <a class="brand" href="#"><img src="/assets/mark.svg" alt="">SearchJob<small>.io</small></a>
+  <nav class="links" aria-label="Main"><a href="#build">What we build</a><a href="#get">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="/blog/">Blog</a><a class="btn" href="apply.html">Tell us about your search</a></nav>
 </div></header>
 
 <main id="main">
@@ -239,9 +247,9 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   <div class="wrap">
     <p class="eyebrow">A job-search agent, built for you</p>
     <h1 id="h1">Stop applying. Start <span class="hl">choosing</span> between offers.</h1>
-    <p class="sub">We build you a second brain and an agent that runs on it. Every night it finds the roles near your home and remote anywhere, rewrites your CV for each one with the keywords it is scanned for, applies in your name and follows up. You touch it once: when a recruiter replies. Expect multiple offers from multiple companies once it is running.</p>
-    <div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden>Book a 15-minute call</a><a class="btn ghost" href="#build">See what we build</a></div>
-    <p class="fine">For people who have sent hundreds of applications and heard nothing, and for people who want a better job than the one they have.</p>
+    <p class="sub">We build your second brain and an agent that runs on it. Every night it finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords, and applies in your name. You reply to the interest. Expect multiple offers from multiple companies once it is running.</p>
+    <div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden>Book a 15-minute call</a><a class="btn ghost nocal" href="#build">See what we build</a></div>
+    <p class="fine">Asking costs nothing. We read your intake, tell you honestly whether we can run your field, and only then talk about price.</p>
   </div>
   <div class="hint" aria-hidden="true">SCROLL<i></i></div>
 </section>
@@ -364,6 +372,10 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   <div class="note reveal"><p><b>Who it's for.</b> People who have applied to hundreds of roles and heard nothing. People in a job who want a better one and don't have the evenings to run a search. People who would rather have it built than learn the method.</p><p style="margin-top:12px"><b>What we don't do.</b> Invent experience, guess email addresses, apply to a company you've blocked, or attend interviews as you.</p></div>
 </div></section>
 
+<section id="faq"><div class="wrap two">
+  <div><h2 class="reveal">Questions people ask first</h2><p class="reveal"><a href="faq.html">All questions and answers</a> · <a href="/blog/">Job search guides</a></p></div>
+  <div class="faqs"><details class="reveal"><summary>Do you really apply for me?</summary><div class="a">Yes. Once you approve your second brain, the agent finds roles every night, writes each application from your facts and sends it in your name, by email or through the employer's form. You see everything in your tracker.</div></details><details class="reveal"><summary>Where do you look for roles?</summary><div class="a">Within the commute radius you set around your home for on-site and hybrid roles, and in any country that can hire you for remote roles. Anything outside both is filtered out.</div></details><details class="reveal"><summary>Do you change my CV?</summary><div class="a">For every job. We take the terms the employer's applicant tracking system scans for out of the posting and rewrite your summary, skills and bullet points around the ones that are true for you.</div></details><details class="reveal"><summary>Do you guarantee a job?</summary><div class="a">No. Employers decide. We guarantee the work: every suitable role, every night, researched, written for and applied to in your name, with follow-ups.</div></details><details class="reveal"><summary>What does it cost?</summary><div class="a">Pricing is shared after we read your intake and confirm we can run your field, so you know the full cost before you decide. Asking costs nothing.</div></details></div>
+</div></section>
 <section id="cta"><div class="wrap">
   <h2 class="reveal">Ready to stop applying?</h2>
   <p class="reveal">Tell us what you're looking for. We'll reply within a day and say honestly whether we can build it for you.</p>
@@ -373,13 +385,14 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="#"><img src="assets/mark.svg" alt="">SearchJob<small>.io</small></a></div>
+    <div><a class="brand" href="#"><img src="/assets/mark.svg" alt="">SearchJob<small>.io</small></a></div>
     <div><a href="#build">How it works</a> · <a href="#get">What you get</a> · <a href="pricing.html">Pricing</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></div>
     <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></div>
   </div>
   <div class="legal"><span data-legal></span>Contact: <a data-mail href="#"></a>.<br>We are not an employer or a recruitment agency, and we do not guarantee interviews or job offers.</div>
 </div></footer>
 
+<script>(function(){var b=document.getElementById('boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('sjboot')==='1';}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();return;}var off=function(){b.classList.add('off');try{sessionStorage.setItem('sjboot','1');}catch(e){}setTimeout(function(){b.remove();},600);};setTimeout(off,2100);})();</script>
 <script>
 (() => {
   const S = window.SITE || {}, ph = v => (!v || /^\[.*\]$/.test(v)) ? '' : v;
