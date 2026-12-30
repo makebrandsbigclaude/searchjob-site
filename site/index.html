@@ -48,7 +48,11 @@ header.solid{background:rgba(250,248,243,.86);backdrop-filter:blur(12px);box-sha
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:not(.btn):hover::after{transform:scaleX(1)}
 .links a.btn{color:#fff;padding:12px 22px}
-@media (max-width:860px){.links a:not(.btn){display:none}.links a.btn{white-space:nowrap;padding:10px 14px;font-size:.84rem}.brand{font-size:1.15rem}.brand img{width:30px;height:30px}}
+.burger{display:none}.mlinks{display:none}.sub .short{display:none}
+@media (max-width:860px){.links a:not(.btn){display:none}.links a.btn{white-space:nowrap;padding:10px 12px;font-size:.8rem}.brand{font-size:1.15rem}.brand img{width:30px;height:30px}.brand small{display:none}.nav{gap:8px}
+.burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;background:none;border:1px solid var(--line);border-radius:12px;color:var(--green);cursor:pointer;padding:0}
+.mlinks{position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 16px 40px rgba(28,35,33,.12);padding:12px clamp(18px,4vw,36px) 16px;flex-direction:column;gap:2px;z-index:60}.mlinks:not([hidden]){display:flex}.mlinks a{text-decoration:none;color:var(--ink);font-weight:500;font-size:1.05rem;padding:10px 0;border-bottom:1px solid var(--line)}.mlinks a:last-child{border-bottom:0}}
+@media (max-width:520px){.sub .long{display:none}.sub .short{display:inline}#hero{padding-top:0;min-height:auto}#hero .wrap{padding-top:96px;padding-bottom:44px}#hero h1{font-size:2.7rem}.kicker{margin-bottom:14px}.sub{margin-top:16px;font-size:1.05rem;line-height:1.5}.ctas{margin-top:18px;gap:10px}.ctas .btn{padding:13px 20px}.fine{margin-top:12px;font-size:.85rem}}
 /* hero */
 #hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;perspective:1200px}
 #sky{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
@@ -92,7 +96,7 @@ h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em
 .compare .q{color:var(--ink-2)}
 .k{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:10px;font-size:.8rem;font-weight:700;flex:0 0 auto}
 .k.y{background:var(--green);color:#fff}.k.n{background:#F1D9D3;color:#A33A2A}.k.m{background:var(--amber-soft);color:var(--amber-ink)}
-@media (max-width:760px){.compare{grid-template-columns:1fr;font-size:.93rem}.compare>div{border-right:0}.compare .h{display:none}.compare>div:nth-child(4n+1):not(.h){background:#F7F5EF;font-weight:600;border-top:6px solid var(--cream);font-family:Fraunces,Georgia,serif;font-size:1.1rem}.compare>div:not(.q):not(.h){display:block}.compare>div:not(.q):not(.h)::before{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}.compare>div:nth-child(4n+2)::before{content:"BOTS"}.compare>div:nth-child(4n+3)::before{content:"AGENCIES"}.compare>div:nth-child(4n+4)::before{content:"SEARCHJOB";color:var(--green)}.compare .k{margin-right:6px}}
+@media (max-width:760px){.compare{grid-template-columns:1fr;font-size:.93rem}.compare>div{border-right:0;padding:10px 14px}.compare .h{display:none}.compare>div:nth-child(4n+1):not(.h){background:#F7F5EF;font-weight:600;border-top:6px solid var(--cream);font-family:Fraunces,Georgia,serif;font-size:1.1rem}.compare>div:not(.q):not(.h){display:block}.compare>div:not(.q):not(.h)::before{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}.compare>div:nth-child(4n+2)::before{content:"BOTS"}.compare>div:nth-child(4n+3)::before{content:"AGENCIES"}.compare>div:nth-child(4n+4)::before{content:"SEARCHJOB";color:var(--green)}.compare .k{margin-right:6px}}
 /* curved joins */
 .curve{position:relative}
 .curve::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:inherit;border-radius:60px 60px 0 0/60px 60px 0 0}
@@ -179,7 +183,7 @@ h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em
 .actions span.ok.flash{animation:flash .8s}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(217,142,50,.9)}100%{box-shadow:0 0 0 22px rgba(217,142,50,0)}}
 .ex{font-size:.76rem;color:var(--muted);padding:10px 20px;background:#FBFAF7}
-@media (max-width:900px){#build .wrap{display:flex;flex-direction:column}#build .wrap>div:first-child{display:contents}#build h2{order:0}.sticky{order:1;position:sticky;top:70px;height:auto;z-index:2;padding:14px 0 10px;background:var(--green)}.steps{order:2;padding:10px 0 10vh 36px;margin-top:10px}.step{min-height:46vh}.card{font-size:.86rem;transform:none!important}}
+@media (max-width:900px){#build .wrap{display:flex;flex-direction:column}#build .wrap>div:first-child{display:contents}#build h2{order:0}.sticky{order:1;position:sticky;top:70px;height:auto;z-index:2;padding:14px 0 10px;background:var(--green)}.steps{order:2;padding:10px 0 10vh 36px;margin-top:10px}.step{min-height:46vh}.step:not(.on){opacity:.42}.card{font-size:.86rem;transform:none!important}}
 /* get: horizontal */
 #get{position:relative;background:var(--cream)}
 #get .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
@@ -292,7 +296,9 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
 <div id="rail" aria-hidden="true"></div>
 <header id="hdr"><div class="wrap nav">
   <a class="brand" href="#"><img src="/assets/mark.svg" alt="">SearchJob<small>.io</small></a>
+  <button class="burger" aria-expanded="false" aria-controls="mlinks" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="links" aria-label="Main"><a href="#build">What we build</a><a href="#get">What you get</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="/blog/">Blog</a><a class="btn" href="apply.html">Tell us about your search</a></nav>
+  <nav class="mlinks" id="mlinks" aria-label="Menu" hidden><a href="#watch">Watch: 30 seconds</a><a href="#build">What we build</a><a href="#get">What you get</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="/blog/">Guides</a><a href="/glossary.html">Glossary</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </div></header>
 
 <main id="main">
@@ -301,7 +307,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   <div class="wrap">
     <p class="eyebrow">A job-search agent, built for you</p>
     <h1 id="h1">Stop applying. Start <span class="hl">choosing</span> between offers.</h1>
-    <p class="sub">We build your second brain and an agent that runs on it. Every night it finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords, and applies in your name. You reply to the interest. Expect multiple offers from multiple companies once it is running.</p>
+    <p class="sub"><span class="long">We build your second brain and an agent that runs on it. Every night it finds roles near your home and remote anywhere, rewrites your CV for each with its ATS keywords, and applies in your name. You reply to the interest. Expect multiple offers from multiple companies once it is running.</span><span class="short">An agent that finds roles near you and remote, rewrites your CV for every posting, and applies in your name every night. You answer the replies. Expect multiple offers from multiple companies once it is running.</span></p>
     <div class="ctas"><a class="btn" href="apply.html">Tell us about your search</a><a class="btn ghost" data-calendly href="#" hidden>Book a 15-minute call</a><a class="btn ghost nocal" href="#build">See what we build</a></div>
     <p class="fine">Asking costs nothing. We read your intake, tell you honestly whether we can run your field, and only then talk about price.</p>
   </div>
@@ -549,6 +555,9 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   const lines = [...document.querySelectorAll('#honest .line')], rows = [...document.querySelectorAll('#ledger .row:not(.h)')];
   lines.forEach(l => { l.innerHTML = l.innerHTML.split(/\s+(?![^<]*>)/).map(w => `<span class="wd">${w}</span>`).join(' '); });
   let approvedOnce = false, trackX = 0, trackT = 0, tiltX = 0, tiltY = 0, tTiltX = 0, tTiltY = 0;
+  const coarse = matchMedia('(pointer: coarse)').matches; // phones: the strip follows the finger directly, no eased lag
+  const mb = document.querySelector('.burger'), ml = document.getElementById('mlinks');
+  if (mb && ml) { mb.addEventListener('click', () => { const open = ml.hasAttribute('hidden'); if (open) ml.removeAttribute('hidden'); else ml.setAttribute('hidden', ''); mb.setAttribute('aria-expanded', String(open)); }); ml.addEventListener('click', e => { if (e.target.tagName === 'A') { ml.setAttribute('hidden', ''); mb.setAttribute('aria-expanded', 'false'); } }); }
   if (fine && !reduce) card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); tTiltY = ((e.clientX - r.left) / r.width - .5) * 10; tTiltX = -((e.clientY - r.top) / r.height - .5) * 8; }); card.addEventListener('mouseleave', () => { tTiltX = tTiltY = 0; });
   function onScroll() {
     const y = scrollY, docH = document.documentElement.scrollHeight - innerHeight;
@@ -574,7 +583,7 @@ footer .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
   sizeGet(); addEventListener('resize', sizeGet);
   let ticking = false; addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; } }, { passive: true }); onScroll();
   (function anim() { // eased follow for the strip and the card tilt
-    trackX = lerp(trackX, trackT, reduce ? 1 : .1); track.style.transform = `translateX(${trackX}px)`;
+    trackX = lerp(trackX, trackT, (reduce || coarse) ? 1 : .1); track.style.transform = `translateX(${trackX}px)`;
     tiltX = lerp(tiltX, tTiltX, .1); tiltY = lerp(tiltY, tTiltY, .1); card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
     if (!reduce) requestAnimationFrame(anim);
   })();
